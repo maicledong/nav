@@ -138,6 +138,12 @@
           "name": "影音娱乐",
           "sites": [
             {
+              "logo": "assets/images/logos/MoonTV.jpg",
+              "name": "MoonTVPlus",
+              "url": "https://mtvpls.mcck.ccwu.cc/",
+              "desc": "MoonTV 是一个开箱即用的、跨平台的影视聚合播放器。"
+            },
+            {
               "name": "私人影视",
               "url": "https://avi.ccwu.cc",
               "logo": "assets/images/logos/kvideo.jpg",
@@ -226,6 +232,12 @@
               "url": "https://lxmusic.toside.cn",
               "logo": "assets/images/logos/rxyy.png",
               "desc": "聚合全网音源-免费音乐查找与播放"
+            },
+            {
+              "logo": "assets/images/logos/lxmusic.jpg",
+              "name": "LX Music",
+              "url": "https://music.mcck.ccwu.cc/",
+              "desc": "一款跨平台的私人音乐播放服务"
             }
           ]
         },
@@ -864,7 +876,7 @@
         }
       ],
       "sites": [],
-      "expanded": true
+      "expanded": false
     },
     {
       "id": "5e6e1089ffbc5d7819c0d0f1f7b31e01",
