@@ -64,6 +64,38 @@
 .main-footer {
     margin-top: 20px !important;
 }
+
+/* 手机端快捷导航：仅显示图标 */
+.mobile-shortcuts {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    padding: 0 5px;
+}
+
+.mobile-shortcuts a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    text-decoration: none;
+    flex: 1;
+    height: 46px;
+}
+
+.mobile-shortcuts a i {
+    font-size: 20px;
+}
+
+@media (min-width: 768px) {
+    .mobile-shortcuts {
+        display: none !important;
+    }
+}
+
+	
 </style>
 
 <script>
@@ -159,7 +191,7 @@ if (window.location.host === 'nav-8v9.pages.dev') {
 
 							<!-- Library -->
 							<li>
-								<a href="https://mycc.mcck.ccwu.cc/" target="_blank"><i class="fa fa-book fa-lg mr-2"></i><span>Library</span></a>
+								<a href="https://mycc.mcck.ccwu.cc/" target="_blank"><i class="fa fa-folder-open fa-lg mr-2"></i><span>Library</span></a>
 								<ul class="sub-menu"></ul>
 							</li>
 							
@@ -171,6 +203,26 @@ if (window.location.host === 'nav-8v9.pages.dev') {
 						</ul>
 
                     </div>
+
+					<!-- 手机端快捷导航 -->
+<div class="mobile-shortcuts d-md-none">
+    <a href="./" aria-label="首页">
+        <i class="fa fa-home"></i>
+    </a>
+    <a href="./linkmind/" target="_blank" aria-label="LinkMind">
+        <i class="fas fa-bookmark"></i>
+    </a>
+    <a href="https://mycc.mcck.ccwu.cc/" target="_blank" aria-label="Library">
+        <i class="fa fa-folder-open"></i>
+    </a>
+    <a href="https://wdblog.cc.cd/blog/" target="_blank" aria-label="Blog">
+        <i class="fa fa-book"></i>
+    </a>
+</div>
+
+
+
+					
                     <ul class="nav navbar-menu text-xs order-1 order-md-2">
 						<li class="nav-search ml-3 ml-md-4">
                            <a href="javascript:" id="focus-site-search"><i class="iconfont icon-search icon-2x"></i></a>
