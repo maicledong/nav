@@ -908,38 +908,40 @@
             }
         })
     }
-   /* function getSmartTipsBaidu(value,parents) {
+    function getSmartTipsBaidu(value, parents) {
         $.ajax({
             type: "GET",
-            url: "//sp0.baidu.com/5a1Fazu8AA54nxGko9WTAnF6hhy/su?cb=iowenHot",
+            url: "https://suggestion.baidu.com/su",
             async: true,
-            data: { wd: value },
+            data: { wd: value, cb: 'iowenHot' },
             dataType: "jsonp",
             jsonp: "cb",
+            jsonpCallback: "iowenHot",
             success: function(res) {
+                var listData = res.s || (res.data && res.data.s) || [];
                 var list = parents.children(".search-smart-tips");
                 list.children("ul").text("");
-                tipsList = res.s.length;
+                tipsList = listData.length;
                 if (tipsList) {
                     for (var i = 0; i < tipsList; i++) {
-                        list.children("ul").append("<li>" + res.s[i] + "</li>");
+                        list.children("ul").append("<li>" + listData[i] + "</li>");
                         list.find("li").eq(i).click(function() {
                             var keyword = $(this).html();
                             parents.find(".smart-tips.search-key").val(keyword);
                             parents.children(".super-search-fm").submit();
                             list.slideUp(200);
                         });
-                    };
+                    }
                     list.slideDown(200);
                 } else {
-                    list.slideUp(200)
+                    list.slideUp(200);
                 }
             },
             error: function(res) {
                 tipsList = 0;
             }
-        })
-    } */
+        });
+    }
     var listIndex = -1;
     var parent;
     var tipsList = 0;
@@ -954,8 +956,10 @@
         if ($(this).val() && !isZhannei) {
             switch(theme.hotWords) {
                 case "baidu": 
+                    getSmartTipsBaidu($(this).val(),parent)
                     break;
                 case "google": 
+                    getSmartTipsGoogle($(this).val(),parent)
                     break;
                 default: 
             } 
@@ -970,8 +974,10 @@
             }
             switch(theme.hotWords) {
                 case "baidu": 
+                    getSmartTipsBaidu($(this).val(),parent)
                     break;
                 case "google": 
+                    getSmartTipsGoogle($(this).val(),parent)
                     break;
                 default: 
             } 
