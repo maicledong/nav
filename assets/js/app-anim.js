@@ -796,32 +796,7 @@
     $('.form_custom_term_id').on("click", function(event){ 
         $("input[name=term_name]").val("");
     });
-    $(document).on('click', '.url-card a.card', function(event) {
-        var site = {
-            id: $(this).data("id"),
-            name: $(this).find("strong").html(),
-            url: $(this).data("url")
-        };
-        if(site.url==="")
-            return;
-        var liveList = getItem("livelists");
-        var isNew = true;
-        for (var i = 0; i < liveList.length; i++){
-            if (liveList[i].name === site.name) {
-                isNew = false;
-            }
-        }
-        if(isNew){
-            var maxSite = theme.customizemax;
-            if(liveList.length > maxSite-1){
-                $(".my-click-list .site-"+liveList[maxSite-1].id).parent().remove();
-                liveList.splice(maxSite-1, 1);
-            }
-            addSite(site,true,true);
-            liveList.unshift(site);
-            setItem(liveList,"livelists");
-        }
-    });
+
     // 搜索模块 -----------------------
     function intoSearch() {
         if(window.localStorage.getItem("searchlist")){
