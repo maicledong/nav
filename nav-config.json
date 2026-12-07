@@ -1983,80 +1983,6 @@
       "expanded": false
     },
     {
-      "id": "zekr23s5cyd390hg6lktzih87o5d6001",
-      "name": "视频教程",
-      "icon": "fas fa-link fa-lg",
-      "sites": [
-        {
-          "logo": "assets/images/logos/YouTube.png",
-          "name": "Dgetunnel部署教程",
-          "url": "https://www.youtube.com/watch?v=okjTFMiUCYA",
-          "desc": "免费VPN节点！Cloudflare 10分钟搭建｜永久免费｜全球高速节点"
-        },
-        {
-          "logo": "assets/images/logos/YouTube.png",
-          "name": "Dgetunnel高手模式",
-          "url": "https://www.youtube.com/watch?v=sjZ-zG94sTw",
-          "desc": "Cloudflare 免费 VPN 节点｜优选订阅｜代理指定国家IP"
-        },
-        {
-          "logo": "assets/images/logos/YouTube.png",
-          "name": "cfnew",
-          "url": "https://www.youtube.com/watch?v=EfhHV62CuEU",
-          "desc": "https://github.com/byJoey/cfnew/blob/core-only/_worker.js"
-        },
-        {
-          "logo": "assets/images/logos/YouTube.png",
-          "name": "cfnew",
-          "url": "https://www.youtube.com/watch?v=9rn4OP0sEEA&t=42s",
-          "desc": " https://joeyblog.net/cfnew-panel-vercel-deploy.html"
-        },
-        {
-          "logo": "assets/images/logos/YouTube.png",
-          "name": "cfnext",
-          "url": "https://www.youtube.com/watch?v=iu-GaFdWc9g",
-          "desc": "https://github.com/PAICNI/CFNext"
-        },
-        {
-          "logo": "assets/images/logos/YouTube.png",
-          "name": "WARP分流1",
-          "url": "https://www.youtube.com/watch?v=kEEgAvVbsno",
-          "desc": "https://github.com/byJoey/warp-masque-actions         https://github.com/clash-verge-rev/clash-verge-rev"
-        },
-        {
-          "logo": "assets/images/logos/YouTube.png",
-          "name": "WARP分流2",
-          "url": "https://www.youtube.com/watch?v=x_stkjecP1k",
-          "desc": "https://github.com/KJGX66F/usque-custom-pro"
-        },
-        {
-          "logo": "assets/images/logos/YouTube.png",
-          "name": "直播",
-          "url": "https://www.youtube.com/watch?v=IzQybHQSwGI",
-          "desc": "Cloudflare Workers IPTV重大更新"
-        },
-        {
-          "logo": "assets/images/logos/YouTube.png",
-          "name": "musicfree",
-          "url": "https://www.youtube.com/watch?v=eVKE4xOldXs",
-          "desc": "https://github.com/maotoumao/MusicFreeDesktop"
-        },
-        {
-          "logo": "assets/images/logos/YouTube.png",
-          "name": "FFmpegFreeUI",
-          "url": "https://www.youtube.com/watch?v=kOoYf32AHx8",
-          "desc": "https://github.com/Lake1059/FFmpegFreeUI"
-        },
-        {
-          "logo": "assets/images/logos/YouTube.png",
-          "name": "FreeIDX论坛",
-          "url": "https://www.youtube.com/watch?v=1Hp3UHe7zAc",
-          "desc": "https://github.com/FreeIDX/FreeIDX"
-        }
-      ],
-      "expanded": false
-    },
-    {
       "id": "friendlink",
       "name": "科学上网",
       "icon": "fas fa-globe fa-lg",
@@ -2098,7 +2024,7 @@
           "desc": "99CDN 自建 CDN 教程"
         }
       ],
-      "expanded": true
+      "expanded": false
     }
   ]
 }
