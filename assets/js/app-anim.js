@@ -908,7 +908,7 @@
             }
         })
     }
-    function getSmartTipsBaidu(value, parents) {
+   /* function getSmartTipsBaidu(value,parents) {
         $.ajax({
             type: "GET",
             url: "//sp0.baidu.com/5a1Fazu8AA54nxGko9WTAnF6hhy/su?cb=iowenHot",
@@ -939,7 +939,7 @@
                 tipsList = 0;
             }
         })
-    }
+    } */
     var listIndex = -1;
     var parent;
     var tipsList = 0;
@@ -954,50 +954,30 @@
         if ($(this).val() && !isZhannei) {
             switch(theme.hotWords) {
                 case "baidu": 
-                    getSmartTipsBaidu($(this).val(),parent)
                     break;
                 case "google": 
-                    getSmartTipsGoogle($(this).val(),parent)
                     break;
                 default: 
             } 
         }
     });
-	
-    var searchTimer = null;
     $(document).on("keyup", ".smart-tips.search-key", function(e) {
         isZhannei = $(this).attr('zhannei')!=''?true:false;
         parent = $(this).parents('#search');
-        
-        // 如果是在输入中文拼音（组合输入），先不请求
-        if (e.originalEvent && e.originalEvent.isComposing) return;
-
         if ($(this).val()) {
             if (e.keyCode == 38 || e.keyCode == 40 || isZhannei) {
                 return
             }
-            
-            // 👇 清除上一次的定时器，防止疯狂刷请求
-            clearTimeout(searchTimer);
-            var currentVal = $(this).val();
-            var currentParent = parent;
-
-            // 👇 延迟 300 毫秒执行，停止打字才发请求
-            searchTimer = setTimeout(function() {
-                switch(theme.hotWords) {
-                    case "baidu": 
-                        getSmartTipsBaidu(currentVal, currentParent)
-                        break;
-                    case "google": 
-                        getSmartTipsGoogle(currentVal, currentParent)
-                        break;
-                    default: 
-                } 
-            }, 300);
-
+            switch(theme.hotWords) {
+                case "baidu": 
+                    break;
+                case "google": 
+                    break;
+                default: 
+            } 
             listIndex = -1;
         } else {
-            $(".search-smart-tips").slideUp(200);
+            $(".search-smart-tips").slideUp(200)
         }
     });
     $(document).on("keydown", ".smart-tips.search-key", function(e) {
