@@ -911,36 +911,34 @@
     function getSmartTipsBaidu(value, parents) {
         $.ajax({
             type: "GET",
-            url: "https://suggestion.baidu.com/su",
+            url: "//sp0.baidu.com/5a1Fazu8AA54nxGko9WTAnF6hhy/su?cb=iowenHot",
             async: true,
-            data: { wd: value, cb: 'iowenHot' },
+            data: { wd: value },
             dataType: "jsonp",
             jsonp: "cb",
-            jsonpCallback: "iowenHot",
             success: function(res) {
-                var listData = res.s || (res.data && res.data.s) || [];
                 var list = parents.children(".search-smart-tips");
                 list.children("ul").text("");
-                tipsList = listData.length;
+                tipsList = res.s.length;
                 if (tipsList) {
                     for (var i = 0; i < tipsList; i++) {
-                        list.children("ul").append("<li>" + listData[i] + "</li>");
+                        list.children("ul").append("<li>" + res.s[i] + "</li>");
                         list.find("li").eq(i).click(function() {
                             var keyword = $(this).html();
                             parents.find(".smart-tips.search-key").val(keyword);
                             parents.children(".super-search-fm").submit();
                             list.slideUp(200);
                         });
-                    }
+                    };
                     list.slideDown(200);
                 } else {
-                    list.slideUp(200);
+                    list.slideUp(200)
                 }
             },
             error: function(res) {
                 tipsList = 0;
             }
-        });
+        })
     }
     var listIndex = -1;
     var parent;
@@ -965,25 +963,41 @@
             } 
         }
     });
+	
+    var searchTimer = null;
     $(document).on("keyup", ".smart-tips.search-key", function(e) {
         isZhannei = $(this).attr('zhannei')!=''?true:false;
         parent = $(this).parents('#search');
+        
+        // 如果是在输入中文拼音（组合输入），先不请求
+        if (e.originalEvent && e.originalEvent.isComposing) return;
+
         if ($(this).val()) {
             if (e.keyCode == 38 || e.keyCode == 40 || isZhannei) {
                 return
             }
-            switch(theme.hotWords) {
-                case "baidu": 
-                    getSmartTipsBaidu($(this).val(),parent)
-                    break;
-                case "google": 
-                    getSmartTipsGoogle($(this).val(),parent)
-                    break;
-                default: 
-            } 
+            
+            // 👇 清除上一次的定时器，防止疯狂刷请求
+            clearTimeout(searchTimer);
+            var currentVal = $(this).val();
+            var currentParent = parent;
+
+            // 👇 延迟 300 毫秒执行，停止打字才发请求
+            searchTimer = setTimeout(function() {
+                switch(theme.hotWords) {
+                    case "baidu": 
+                        getSmartTipsBaidu(currentVal, currentParent)
+                        break;
+                    case "google": 
+                        getSmartTipsGoogle(currentVal, currentParent)
+                        break;
+                    default: 
+                } 
+            }, 300);
+
             listIndex = -1;
         } else {
-            $(".search-smart-tips").slideUp(200)
+            $(".search-smart-tips").slideUp(200);
         }
     });
     $(document).on("keydown", ".smart-tips.search-key", function(e) {
