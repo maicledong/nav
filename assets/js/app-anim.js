@@ -1,4 +1,15 @@
 (function($){
+    // 1. 拦截静态站无效的 POST 请求，防止 405 报错
+    $.ajaxSetup({
+        beforeSend: function(xhr, settings) {
+            var isPost = settings.type && settings.type.toUpperCase() === 'POST';
+            var isSameUrl = !settings.url || settings.url === "" || settings.url === window.location.href || settings.url === window.location.origin + '/';
+            if (isPost && isSameUrl) {
+                return false; // 取消发送
+            }
+        }
+    });
+
     $(document).ready(function(){
         // 侧栏菜单初始状态设置
         if(theme.minNav != '1')trigger_resizable(true);
@@ -943,7 +954,7 @@
         if ($(this).val() && !isZhannei) {
             switch(theme.hotWords) {
                 case "baidu": 
-                    getSmartTipsBaidu($(this).val(),parent)
+                    // getSmartTipsBaidu($(this).val(),parent)
                     break;
                 case "google": 
                     getSmartTipsGoogle($(this).val(),parent)
@@ -961,7 +972,7 @@
             }
             switch(theme.hotWords) {
                 case "baidu": 
-                    getSmartTipsBaidu($(this).val(),parent)
+                    // getSmartTipsBaidu($(this).val(),parent)
                     break;
                 case "google": 
                     getSmartTipsGoogle($(this).val(),parent)
@@ -1081,8 +1092,8 @@ function isPC() {
     return flag;
 }
 function chack_name(str){
-    //var pattern = RegExp(/[( )(\ )(\~)(\!)(\@)(\#)(\$)(\%)(\^)(\&)(\*)(\()(\))(\-)(\_)(\+)(\=)(\[)(\])(\{)(\})(\|)(\\)(\;)(\:)(\')(\")(\,)(\.)(\/)(\<)(\>)(\»)(\«)(\“)(\”)(\?)(\)]+/);
-    var pattern = RegExp(/[( )(\ )(\~)(\!)(\@)(\#)(\$)(\%)(\^)(\*)(\()(\))(\+)(\=)(\[)(\])(\{)(\})(\\)(\;)(\:)(\')(\")(\,)(\.)(\/)(\<)(\>)(\»)(\«)(\“)(\”)(\?)(\)]+/);
+    //var pattern = RegExp(/[( )(\ )(\~)(\!)(\@)(\#)(\$)(\%)(\^)(\&)(\*)(\()(\))(\-)(\_)(\+)(\=)(\[)(\])(\{)(\})(\|)(\\)(\;)(\:)(\')(\")(\,)(\.)(\/)(\<)(\>)(\»)(\«)(\“)(\”)(\?)(\)]+/);
+    var pattern = RegExp(/[( )(\ )(\~)(\!)(\@)(\#)(\$)(\%)(\^)(\*)(\()(\))(\+)(\=)(\[)(\])(\{)(\})(\\)(\;)(\:)(\')(\")(\,)(\.)(\/)(\<)(\>)(\»)(\«)(\“)(\”)(\?)(\)]+/);
     if (pattern.test(str)){
         return true;
     }
