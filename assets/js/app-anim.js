@@ -1,15 +1,4 @@
 (function($){
-    // 拦截所有发往百度的无用联想词请求
-    var originalAjax = $.ajax;
-    $.ajax = function(url, options) {
-        var u = typeof url === "string" ? url : (url.url || "");
-        // 如果请求地址里包含 sp0.baidu.com，直接拦截，不发请求，也不报错
-        if (u.indexOf("sp0.baidu.com") > -1) {
-            return $.Deferred().resolve(""); // 假装成功，返回空数据
-        }
-        return originalAjax.apply(this, arguments);
-    };
-
     // 拦截静态站无效的 POST 请求，防止 405 报错
     $.ajaxSetup({
         beforeSend: function(xhr, settings) {
@@ -919,7 +908,7 @@
             }
         })
     }
-    function getSmartTipsBaidu(value,parents) {
+   /* function getSmartTipsBaidu(value,parents) {
         $.ajax({
             type: "GET",
             url: "//sp0.baidu.com/5a1Fazu8AA54nxGko9WTAnF6hhy/su?cb=iowenHot",
@@ -950,7 +939,7 @@
                 tipsList = 0;
             }
         })
-    }
+    } */
     var listIndex = -1;
     var parent;
     var tipsList = 0;
@@ -965,10 +954,8 @@
         if ($(this).val() && !isZhannei) {
             switch(theme.hotWords) {
                 case "baidu": 
-                    // getSmartTipsBaidu($(this).val(),parent)
                     break;
                 case "google": 
-                    getSmartTipsGoogle($(this).val(),parent)
                     break;
                 default: 
             } 
@@ -983,10 +970,8 @@
             }
             switch(theme.hotWords) {
                 case "baidu": 
-                    // getSmartTipsBaidu($(this).val(),parent)
                     break;
                 case "google": 
-                    getSmartTipsGoogle($(this).val(),parent)
                     break;
                 default: 
             } 
@@ -1057,7 +1042,7 @@
         if(t.val()!=''){
             t.removeClass('is-invalid');
         }
-    });
+    }); 
     function getUrlInfo(_url,modal){
         $('#modal-new-url-ico').show();
 		$.post("//apiv2.iotheme.cn/webinfo/get.php", { url: _url ,key: theme.apikey },function(data,status){ 
