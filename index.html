@@ -158,6 +158,29 @@ if (window.location.host === 'nav-8v9.pages.dev') {
         </div>
 
 <div class="main-content flex-fill grid-bg">
+    <!-- SVG 图标定义（只写一次，电脑端和手机端复用） -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="icon-home" viewBox="0 0 1024 1024">
+            <path d="M336.2 571.3h337.9v319.3H336.2z" fill="#2867CE"></path>
+            <path d="M296.3 405.6l185-185c9-9 20.9-13.5 32.7-13.5 11.9 0 23.7 4.5 32.7 13.5l185.7 185.7 194.1 194.1c1.9 1.9 5.1 1.3 6.2-1.1 7.9-17.9 12.1-37.4 12.1-57.5 0-38.1-14.8-73.8-41.7-100.7L614.7 152.6c-55.6-55.5-145.9-55.5-201.5 0L124.9 441C98 467.9 83.2 503.6 83.2 541.7c0 20.1 4.2 39.7 12.1 57.5 1.1 2.4 4.3 3 6.2 1.1l194.8-194.7z" fill="#2867CE"></path>
+            <path d="M201.6 566.2c-5.4 5.4-8.4 12.7-8.4 20.3v230.7c0 54.3 44 98.3 98.3 98.3h103.3c10.4 0 18.9-8.4 18.9-18.9V640.7c0-11.4 14.1-16.5 24.2-16.5h152.3c11.6 0 24.2 6.3 24.2 16.5v255.9c0 10.4 8.4 18.9 18.9 18.9h103.3c54.3 0 98.3-44.1 98.3-98.3V586.5c0-7.6-3-14.9-8.4-20.3L526 265.9c-6.7-6.7-17.4-6.7-24.1 0L201.6 566.2z" fill="#BDD2EF"></path>
+        </symbol>
+        <symbol id="icon-linkmind" viewBox="0 0 1024 1024">
+            <path d="M400.221091 751.290182a88.901818 88.901818 0 0 1-125.533091 0l-188.16-188.16a88.901818 88.901818 0 0 1 0-125.533091l188.16-188.16a88.901818 88.901818 0 0 1 125.533091 0l188.16 188.16a88.901818 88.901818 0 0 1 0 125.533091c-11.869091 11.869091-11.869091 31.069091 0 42.845091 11.869091 11.869091 31.069091 11.869091 42.845091 0a149.504 149.504 0 0 0 0-211.223273l-188.16-188.16a149.504 149.504 0 0 0-211.223273 0l-188.16 188.16a149.504 149.504 0 0 0 0 211.223273l188.066909 188.16a149.504 149.504 0 0 0 211.246546 0c11.869091-11.869091 11.869091-31.069091 0-42.821818a30.138182 30.138182 0 0 0-42.775273 0z" fill="#d81e06"></path>
+            <path d="M980.293818 418.024727l-188.16-188.16a149.550545 149.550545 0 0 0-211.269818 0 30.254545 30.254545 0 0 0 13.614545 50.664728 30.254545 30.254545 0 0 0 29.230546-7.819637 88.901818 88.901818 0 0 1 125.579636 0l188.16 188.16a88.901818 88.901818 0 0 1 0 125.533091l-188.16 188.16a88.901818 88.901818 0 0 1-125.579636 0l-188.090182-188.16a88.901818 88.901818 0 0 1 0-125.533091 30.254545 30.254545 0 0 0-13.591273-50.664727 30.254545 30.254545 0 0 0-29.253818 7.819636 149.504 149.504 0 0 0 0 211.223273l188.183273 188.16a149.550545 149.550545 0 0 0 211.246545 0l188.183273-188.16c58.181818-58.414545 58.181818-152.901818-0.093091-211.223273z" fill="#d81e06"></path>
+        </symbol>
+        <symbol id="icon-library" viewBox="0 0 1024 1024">
+            <path d="M592 544h192a239.936 239.936 0 1 1-240 240.064v-192a48 48 0 0 1 48-48.064z" fill="#EF5A57"></path>
+            <path d="M240 544h192a48 48 0 0 1 48 48.064v192A240 240 0 1 1 239.936 544z" fill="#3E7FFF"></path>
+            <path d="M784 0a240.064 240.064 0 0 1 0 480h-192a48 48 0 0 1-48-48.064v-192A240 240 0 0 1 784 0z" fill="#FCBF31"></path>
+            <path d="M240 0A240.064 240.064 0 0 1 480 240.064v192a48 48 0 0 1-48.064 47.936h-192a240.064 240.064 0 0 1 0-480z" fill="#44D538"></path>
+        </symbol>
+        <symbol id="icon-blog" viewBox="0 0 1024 1024">
+            <path d="M320 409.6c-57.6 0-108.8 12.8-160 38.4V256c0-38.4-32-64-76.8-64S12.8 217.6 12.8 256v480C25.6 896 160 1017.6 320 1017.6c166.4 0 307.2-134.4 307.2-307.2S486.4 409.6 320 409.6z m0 473.6c-83.2 0-153.6-57.6-166.4-134.4 0-12.8-6.4-25.6-6.4-38.4 0-25.6 6.4-51.2 12.8-70.4C192 576 249.6 537.6 320 537.6c96 0 172.8 76.8 172.8 172.8S416 883.2 320 883.2zM761.6 595.2c-32 0-57.6-25.6-57.6-57.6 0-128-108.8-230.4-236.8-230.4-32 6.4-57.6-19.2-57.6-51.2s25.6-57.6 57.6-57.6c185.6-6.4 352 147.2 352 339.2 0 32-25.6 57.6-57.6 57.6z" fill="#00B1FF"></path>
+            <path d="M953.6 595.2c-32 0-57.6-25.6-57.6-57.6 0-115.2-44.8-217.6-128-300.8-83.2-76.8-192-115.2-307.2-115.2-32 0-57.6-25.6-57.6-57.6s25.6-57.6 57.6-57.6c147.2 0 281.6 51.2 384 153.6 102.4 102.4 160 236.8 166.4 377.6 0 32-25.6 57.6-57.6 57.6z" fill="#00B1FF"></path>
+        </symbol>
+    </svg>
+
     <div class="big-header-banner">
         <div id="header" class="page-header sticky">
             <div class="navbar navbar-expand-md">
@@ -179,26 +202,34 @@ if (window.location.host === 'nav-8v9.pages.dev') {
                         </div>
                         <ul class="navbar-nav site-menu" style="margin-right: 16px;">
 							<!-- 首页 -->
-							<li >
-								<a href="./"><i class="fa fa-home fa-lg mr-2"></i><span>首页</span></a>
+							<li>
+								<a href="./" title="首页" aria-label="首页">
+									<svg class="icon" width="32" height="32"><use href="#icon-home"></use></svg>
+								</a>
 								<ul class="sub-menu"></ul>
 							</li>
 
 							<!-- LinkMind -->
 							<li>
-								<a href="./linkmind/" target="_blank"><i class="fas fa-link fa-lg mr-2"></i><span>LinkMind</span></a>
+								<a href="./linkmind/" target="_blank" title="LinkMind" aria-label="LinkMind">
+									<svg class="icon" width="32" height="32"><use href="#icon-linkmind"></use></svg>
+								</a>
 								<ul class="sub-menu"></ul>
 							</li>
 
 							<!-- Library -->
 							<li>
-								<a href="https://mycc.mcck.ccwu.cc/" target="_blank"><i class="fas fa-archive fa-lg mr-2"></i><span>Library</span></a>
+								<a href="https://mycc.mcck.ccwu.cc/" target="_blank" title="Library" aria-label="Library">
+									<svg class="icon" width="32" height="32"><use href="#icon-library"></use></svg>
+								</a>
 								<ul class="sub-menu"></ul>
 							</li>
 							
 							<!-- 博客 -->
-							<li >
-								<a href="https://wdblog.cc.cd/blog/"  target="_blank"><i class="fa fa-book fa-lg mr-2"></i><span>Blog</span></a>
+							<li>
+								<a href="https://wdblog.cc.cd/blog/" target="_blank" title="Blog" aria-label="Blog">
+									<svg class="icon" width="32" height="32"><use href="#icon-blog"></use></svg>
+								</a>
 								<ul class="sub-menu"></ul>
 							</li>
 						</ul>
@@ -207,17 +238,17 @@ if (window.location.host === 'nav-8v9.pages.dev') {
 
 					<!-- 手机端快捷导航 -->
 <div class="mobile-shortcuts d-md-none">
-    <a href="./" aria-label="首页">
-        <i class="fa fa-home"></i>
+    <a href="./" title="首页" aria-label="首页">
+        <svg class="icon" width="32" height="32"><use href="#icon-home"></use></svg>
     </a>
-    <a href="./linkmind/" target="_blank" aria-label="LinkMind">
-        <i class="fas fa-link"></i>
+    <a href="./linkmind/" target="_blank" title="LinkMind" aria-label="LinkMind">
+        <svg class="icon" width="32" height="32"><use href="#icon-linkmind"></use></svg>
     </a>
-    <a href="https://mycc.mcck.ccwu.cc/" target="_blank" aria-label="Library">
-        <i class="fas fa-archive"></i>
+    <a href="https://mycc.mcck.ccwu.cc/" target="_blank" title="Library" aria-label="Library">
+        <svg class="icon" width="32" height="32"><use href="#icon-library"></use></svg>
     </a>
-    <a href="https://wdblog.cc.cd/blog/" target="_blank" aria-label="Blog">
-        <i class="fa fa-book"></i>
+    <a href="https://wdblog.cc.cd/blog/" target="_blank" title="Blog" aria-label="Blog">
+        <svg class="icon" width="32" height="32"><use href="#icon-blog"></use></svg>
     </a>
 </div>
 
