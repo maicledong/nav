@@ -1,5 +1,16 @@
 (function($){
-    // 1. 拦截静态站无效的 POST 请求，防止 405 报错
+    // 拦截所有发往百度的无用联想词请求
+    var originalAjax = $.ajax;
+    $.ajax = function(url, options) {
+        var u = typeof url === "string" ? url : (url.url || "");
+        // 如果请求地址里包含 sp0.baidu.com，直接拦截，不发请求，也不报错
+        if (u.indexOf("sp0.baidu.com") > -1) {
+            return $.Deferred().resolve(""); // 假装成功，返回空数据
+        }
+        return originalAjax.apply(this, arguments);
+    };
+
+    // 拦截静态站无效的 POST 请求，防止 405 报错
     $.ajaxSetup({
         beforeSend: function(xhr, settings) {
             var isPost = settings.type && settings.type.toUpperCase() === 'POST';
