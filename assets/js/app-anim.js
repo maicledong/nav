@@ -843,6 +843,12 @@
         parent.find(".search-key").focus();
     });
     $(document).on("submit", ".super-search-fm", function() {
+        // 如果当前选中的是“站内”搜索
+        if ($('#type-local').is(':checked')) {
+            // 阻止表单提交（阻止页面跳转/404）
+            return false; 
+        }
+
         var key = encodeURIComponent($(this).find(".search-key").val())
         if(key == "")
             return false;
