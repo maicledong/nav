@@ -1,0 +1,660 @@
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+/* 🌟 卡片整体样式（带有粉色圆角边框和悬浮发光） */
+.card {
+  background-color: #1e293b; /* bg-slate-800 */
+  overflow: visible; /* overflow-visible */
+  display: flex; /* flex */
+  flex-direction: column; /* flex-col */
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1); /* transition-all duration-200 */
+  height: 100%; /* h-full */
+  width: 100%; /* w-full */
+
+  /* 卡片圆角 */
+  border-radius: 12px !important;
+
+  /* 粉色边框 */
+  border: 2px solid rgba(236, 72, 153, 0.5);
+}
+
+/* 卡片标题：黄色、小字号、靠近卡片左侧 */
+.card-title {
+  color: #facc15 !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  font-weight: 600;
+
+  /* 减少标题左右留白 */
+  padding-left: 2px !important;
+  padding-right: 2px !important;
+
+  /* 保持左对齐 */
+  text-align: left !important;
+
+  /* 保留单行省略效果 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card:hover {
+  border-color: rgba(236, 72, 153, 1);
+  box-shadow: 0 4px 20px rgba(236, 72, 153, 0.15);
+}
+
+/* 当前打开菜单的卡片提高层级 */
+.card.menu-open {
+  position: relative;
+  z-index: 100;
+}
+
+/* 图片区域：高度 10rem，裁切填满，保留顶部圆角 */
+.card-img-container {
+  height: 10rem;
+  width: 100%;
+  background-color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0.7rem 0.7rem 0 0;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+.card-img:hover {
+  transform: scale(1.05);
+}
+
+/* 工具栏按钮 */
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem; /* rounded-lg */
+  background-color: #334155; /* bg-slate-700 */
+  color: #fff; /* text-white */
+  transition:
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    fill 150ms cubic-bezier(0.4, 0, 0.2, 1); /* transition-colors */
+  padding: 0.5rem 1rem; /* px-4 py-2 */
+  font-size: 0.875rem; /* text-sm */
+  line-height: 1.25rem;
+  font-weight: 500; /* font-medium */
+  white-space: nowrap; /* whitespace-nowrap */
+}
+.toolbar-btn:hover {
+  background-color: #475569; /* hover:bg-slate-600 */
+}
+
+/* 搜索框 */
+.search-input {
+  flex: 1 1 0%; /* flex-1 */
+  padding: 0.75rem; /* p-3 */
+  border-radius: 0.5rem; /* rounded-lg */
+  background-color: #1e293b; /* bg-slate-800 */
+  border: 1px solid #334155; /* border border-slate-700 */
+  color: #fff; /* text-white */
+  transition:
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    fill 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.search-input::placeholder {
+  color: #94a3b8; /* placeholder-slate-400 */
+}
+.search-input:focus {
+  outline: 2px solid transparent; /* focus:outline-none */
+  outline-offset: 2px;
+  border-color: #3b82f6; /* focus:border-blue-500 */
+}
+
+/* 图标按钮 */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem; /* w-9 */
+  height: 2.25rem; /* h-9 */
+  border-radius: 0.5rem; /* rounded-lg */
+  background-color: #334155; /* bg-slate-700 */
+  transition:
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    fill 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.icon-btn:hover {
+  background-color: #475569; /* hover:bg-slate-600 */
+}
+
+#statusText {
+  color: #60a5fa; /* text-blue-400 */
+  font-size: 0.875rem; /* text-sm */
+  line-height: 1.25rem;
+}
+
+/* 卡片右下角三个点菜单：向上展开 */
+.card-action-menu {
+  position: absolute;
+  bottom: 100%;
+  right: -4px;
+  width: 100px;
+  margin-bottom: 2px;
+  padding: 1px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  z-index: 9999;
+}
+
+.card-action-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 4px;
+  padding: 4px 5px;
+  border-radius: 5px;
+  color: #e2e8f0;
+  font-size: 13px;
+  text-align: left;
+}
+
+.card-action-menu button:hover {
+  background: #334155;
+}
+
+.card-action-menu .menu-divider {
+  height: 1px;
+  background: #334155;
+  margin: 1px 0;
+}
+
+.card-action-menu button.menu-delete {
+  color: #f87171;
+}
+
+.card-action-menu button.menu-delete:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+/* 卡片左下角域名 */
+.card-domain {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card-domain:hover {
+  color: #60a5fa;
+}
+
+/* 右下角三个点图标 */
+.card-more {
+  flex-shrink: 0;
+  width: 32px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  color: #64748b;
+  font-size: 22px;
+  line-height: 1;
+  padding: 0;
+  position: relative;
+  background: transparent;
+}
+
+.card-more:hover {
+  background: transparent;
+  color: white;
+}
+
+/* 三个点使用 SVG，避免手机端字体基线导致位置偏下 */
+.card-more svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* 菜单里的图标尺寸限制 */
+.card-action-menu button .menu-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-action-menu button .menu-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==============================
+   书签编辑面板
+   ============================== */
+
+.bookmark-edit-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.bookmark-edit-panel {
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #020817;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+}
+
+.bookmark-edit-body {
+  padding: 18px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.bookmark-edit-field {
+  margin-bottom: 16px;
+}
+
+.bookmark-edit-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #f1f5f9;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bookmark-edit-input,
+.bookmark-edit-textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  color: #f8fafc;
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  outline: none;
+  font-size: 13px;
+}
+
+.bookmark-edit-input:focus,
+.bookmark-edit-textarea:focus {
+  border-color: #3b82f6;
+}
+
+.bookmark-edit-textarea {
+  min-height: 80px;
+  line-height: 1.6;
+  overflow-y: auto;
+
+  /* 允许上下调整高度，浏览器拖动把手默认在右下角 */
+  resize: vertical;
+}
+
+.bookmark-edit-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid #334155;
+  background: #020817;
+  flex-shrink: 0;
+}
+
+.bookmark-edit-btn {
+  padding: 9px 18px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bookmark-edit-cancel {
+  color: #e2e8f0;
+  background: #1e293b;
+}
+
+.bookmark-edit-save {
+  color: white;
+  background: #2563eb;
+}
+
+.bookmark-edit-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* 确保 hidden 能正常隐藏编辑面板 */
+.bookmark-edit-modal.hidden {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .bookmark-edit-modal {
+    padding: 8px;
+  }
+
+  .bookmark-edit-panel {
+    max-height: 94vh;
+  }
+
+  .bookmark-edit-body {
+    padding: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* 展开分类资源管理器时，修复左侧输入框被垂直拉伸的问题 */
+  #saveZone:has(#explorerView:not(.hidden)) #saveZoneMainRow {
+    align-items: flex-start !important;
+  }
+
+  /* 展开时缩短分类按钮与输入框之间的距离 */
+  #saveZone:has(#explorerView:not(.hidden)) #scopeTabsWrapper {
+    margin-bottom: 0 !important;
+  }
+
+  /* 展开时缩小保存区内部的纵向间距 */
+  #saveZone:has(#explorerView:not(.hidden)) {
+    row-gap: 8px !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  /* 分类资源管理器动态高度 */
+  #saveZone:has(#explorerView:not(.hidden)) #explorerView {
+    margin-top: -45px !important;
+    margin-right: -20px !important;
+
+    height: auto !important;
+    max-height: 135px !important;
+    min-height: 0 !important;
+
+    align-self: flex-start !important;
+  }
+
+  /* 内部容器：向下延伸至保存区底边 */
+  #saveZone:has(#explorerView:not(.hidden)) #explorerView > div {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+    margin-bottom: -18px !important;
+  }
+
+  /* 分类列表：填满延伸后的空间 */
+  #saveZone:has(#explorerView:not(.hidden)) #categoryTree {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+  }
+
+  /* 分类资源管理器：缩小分类行间距和文字 */
+  #categoryTree .cat-row {
+    padding-top: 0.8px !important;
+    padding-bottom: 0.8px !important;
+    line-height: 1rem !important;
+  }
+
+  /* 分类名称 */
+  #categoryTree .cat-name {
+    font-size: 13px !important;
+    line-height: 1.1rem !important;
+  }
+
+  /* 文件夹图标 */
+  #categoryTree .cat-row .text-sm {
+    font-size: 13px !important;
+  }
+
+  /* 展开折叠箭头 */
+  #categoryTree .cat-toggle {
+    font-size: 11px !important;
+  }
+
+  /* 右侧三个点菜单 */
+  #categoryTree .cat-more {
+    font-size: 14px !important;
+  }
+}
+
+/* 缩小 Lists 标题与第一个分类之间的距离 */
+#explorerView #categoryTree {
+  margin-top: -5px !important;
+}
+
+/* 分类资源管理器：展开/折叠箭头 */
+.tree-arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+/* ==================================================
+   分类资源管理器：去除黑色背景和边框
+   ================================================== */
+
+/* 去除资源管理器整体黑色背景 */
+#explorerView {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 去除分类管理器内部背景 */
+#categoryTree {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 去除分类管理器分页区域的背景和边框 */
+#explorerView .pagination,
+#explorerView .pagination-container,
+#explorerView .page-controls {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 去除分类管理器外层容器边框 */
+#explorerView > div {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+/* 资源管理器收起时，缩小主页//归档与输入框之间的距离 */
+#saveZone:not(:has(#explorerView:not(.hidden))) {
+  row-gap: 1px !important;
+}
+
+#saveZone:not(:has(#explorerView:not(.hidden))) #scopeTabsWrapper {
+  margin-bottom: 0 !important;
+}
+/* ==================================================
+   修复分类选择器被下方卡片遮挡
+   ================================================== */
+
+/* 提高整个链接保存区的层级 */
+#saveZone {
+  position: relative !important;
+  z-index: 50 !important;
+}
+
+/* 确保分类选择器父级保持较高层级 */
+#categoryPickerBtn {
+  position: relative;
+  z-index: 101;
+}
+
+/* 分类选择器下拉框 */
+#categoryPickerDropdown {
+  z-index: 99999 !important;
+}
+
+/* 让橙色展开按钮显示在蓝色分类选择按钮上方 */
+#toggleSaveZoneBtn {
+  z-index: 102 !important;
+}
+
+@media (max-width: 640px) {
+  /* 链接保存区：左右不留内边距 */
+  #saveZone {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* 输入区域：左侧留 5px，右侧留 2px */
+  #inputWrapper {
+    width: auto !important;
+    max-width: none !important;
+    margin-left: 5px !important;
+    margin-right: 2px !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 左侧分类选择按钮不收缩 */
+  #inputWrapper > .relative {
+    flex-shrink: 0 !important;
+  }
+
+  /* 中间输入框独立占据剩余空间 */
+  #inputWrapper > div:nth-child(2) {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 保存按钮独立固定高度，不跟随输入框拉伸 */
+  #inputWrapper > #saveBtn {
+    height: 40px !important;
+    min-height: 40px !important;
+    align-self: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* 保存按钮：蓝色背景右侧留出约5px空间 */
+  #saveBtn {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    margin-right: 0px !important;
+  }
+
+  /* 手机端：Lists 展开时，保持上下两行间距不变 */
+  #saveZone:has(#explorerView:not(.hidden)) {
+    row-gap: 1px !important;
+  }
+  /* 手机端：缩短输入框与 Lists 之间的距离 */
+  #saveZone:has(#explorerView:not(.hidden)) #saveZoneMainRow {
+    row-gap: 5px !important;
+  }
+
+  /* 展开时取消主页、、归档容器的底部外边距 */
+  #saveZone:has(#explorerView:not(.hidden)) #scopeTabsWrapper {
+    margin-bottom: 0 !important;
+  }
+}
+
+/* 手机端：微调更多按钮三个点的位置 */
+@media (max-width: 640px) {
+  .more-dots {
+    display: inline-block;
+    position: relative;
+    top: -5px;
+    line-height: 1;
+  }
+}
+
+/* 显示设置：开关样式 */
+.display-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 30px;
+  height: 17px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #475569;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.display-switch::before {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s;
+}
+
+.display-switch:checked {
+  background: #3b82f6;
+}
+
+.display-switch:checked::before {
+  transform: translateX(13px);
+  background: #0f172a;
+}
+
+#batchActionMenu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#batchActionMenu button .menu-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#batchActionMenu button .menu-icon svg {
+  width: 16px;
+  height: 16px;
+}
