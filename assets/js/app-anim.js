@@ -1,13 +1,14 @@
 (function($){
-    // 拦截静态站无效的 POST 请求，防止 405 报错
-    $.ajaxSetup({
-        beforeSend: function(xhr, settings) {
-            // 如果请求地址为空，或者请求的是当前页面根路径，且是 POST 请求
-            if ((!settings.url || settings.url === "" || settings.url === window.location.href) && settings.type === 'POST') {
-                return false; // 取消发送
-            }
+$.ajaxSetup({
+    beforeSend: function(xhr, settings) {
+        // 兼容大小写，且拦截所有请求当前根目录或空地址的 POST
+        var isPost = settings.type && settings.type.toUpperCase() === 'POST';
+        var isSameUrl = !settings.url || settings.url === "" || settings.url === window.location.href || settings.url === window.location.origin + '/';
+        if (isPost && isSameUrl) {
+            return false; // 取消发送
         }
-    });
+    }
+});
     $(document).ready(function(){
         // 侧栏菜单初始状态设置
         if(theme.minNav != '1')trigger_resizable(true);
