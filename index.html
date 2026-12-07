@@ -1,822 +1,788 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+  <head>
+    <meta name="generator" content="Hugo 0.121.0" />
 
-<head>
-    <meta name="generator" content="Hugo 0.121.0">
-	
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1" />
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="theme-color" content="#f9f9f9" />
     <title>我的导航 | 全网优质资源聚合 | 实用有深度的综合导航网站</title>
     <link rel="shortcut icon" href="./assets/images/favicon.png" />
     <meta name="keywords" content="在线工具网,实用工具,人工智能,AI大模型,AI智能体,文本处理,图片工具,图像处理,图片编辑,音频处理,音频剪辑,视频处理,视频剪辑,音视频工具,多媒体工具,在线设计,格式转换" />
-	<meta name="description" content="我的导航是一站式实用平台，汇集各类在线网址导航、开发工具、绘图绘画、图片处理、在线PS、音视频处理及人工智能AI大模型、AI智能体等工具，满足日常办公、学习与设计需求。" />
+    <meta name="description" content="我的导航是一站式实用平台，汇集各类在线网址导航、开发工具、绘图绘画、图片处理、在线PS、音视频处理及人工智能AI大模型、AI智能体等工具，满足日常办公、学习与设计需求。" />
 
-    <link rel="stylesheet" id="block-library-css"
-        href="./assets/css/block-library.min-5.6.2.css" type="text/css" media="all" />
-    <link rel="stylesheet" id="iconfont-css" href="./assets/css/iconfont-3.03029.1.css"
-        type="text/css" media="all" />
-    <link rel="stylesheet" id="bootstrap-css" href="./assets/css/bootstrap.min-4.3.1.css"
-        type="text/css" media="all" />
-    <link rel="stylesheet" id="fancybox-css" href="./assets/css/fancybox.min-3.5.7.css"
-        type="text/css" media="all" />
-    <link rel="stylesheet" id="iowen-css" href="./assets/css/style-3.03029.1.css"
-        type="text/css" media="all" />
-    <link rel="stylesheet" id="custom-css" href="./assets/css/custom-style.css"
-        type="text/css" media="all" />
+    <link rel="stylesheet" id="block-library-css" href="./assets/css/block-library.min-5.6.2.css" type="text/css" media="all" />
+    <link rel="stylesheet" id="iconfont-css" href="./assets/css/iconfont-3.03029.1.css" type="text/css" media="all" />
+    <link rel="stylesheet" id="bootstrap-css" href="./assets/css/bootstrap.min-4.3.1.css" type="text/css" media="all" />
+    <link rel="stylesheet" id="fancybox-css" href="./assets/css/fancybox.min-3.5.7.css" type="text/css" media="all" />
+    <link rel="stylesheet" id="iowen-css" href="./assets/css/style-3.03029.1.css" type="text/css" media="all" />
+    <link rel="stylesheet" id="custom-css" href="./assets/css/custom-style.css" type="text/css" media="all" />
     <link rel="stylesheet" id="fortawesome-css" href="./assets/fontawesome-5.15.4/css/all.min.css" type="text/css" />
     <script type="text/javascript" src="./assets/js/jquery.min-3.2.1.js" id="jquery-js"></script>
-    <script type="text/javascript" src="./assets/js/content-search.js"  id="content-search-js"></script>
+    <script type="text/javascript" src="./assets/js/content-search.js" id="content-search-js"></script>
 
-<style>
-/* 1. 未选中时：保持清晰高亮 */
-.s-type-list span {
-    color: #ffffff !important;
-    font-size: 16px !important;
-    opacity: 1 !important;
-    font-weight: 500 !important;
-}
-/* 2. 选中时：加粗+保持高亮 */
-.s-type-list .active span,
-.s-type-list label.checked span,
-.s-type-list input:checked + label span {
-    color: #FF9F43 !important;
-    font-weight: bold !important;
-    font-size: 18px !important;
-    opacity: 1 !important;
-}
-/* 3. 鼠标悬浮时：更亮一点，增强交互感 */
-.s-type-list label:hover span {
-    color: #ffffff !important;
-    opacity: 1 !important;
-}
+    <style>
+      /* 1. 未选中时：保持清晰高亮 */
+      .s-type-list span {
+        color: #ffffff !important;
+        font-size: 16px !important;
+        opacity: 1 !important;
+        font-weight: 500 !important;
+      }
+      /* 2. 选中时：加粗+保持高亮 */
+      .s-type-list .active span,
+      .s-type-list label.checked span,
+      .s-type-list input:checked + label span {
+        color: #ff9f43 !important;
+        font-weight: bold !important;
+        font-size: 18px !important;
+        opacity: 1 !important;
+      }
+      /* 3. 鼠标悬浮时：更亮一点，增强交互感 */
+      .s-type-list label:hover span {
+        color: #ffffff !important;
+        opacity: 1 !important;
+      }
 
-/* 侧边栏子菜单默认隐藏（原版核心样式） */
-.sidebar-item ul {
-    display: none;
-}
-.sidebar-item ul.show {
-    display: block;
-}
+      /* 侧边栏子菜单默认隐藏（原版核心样式） */
+      .sidebar-item ul {
+        display: none;
+      }
+      .sidebar-item ul.show {
+        display: block;
+      }
 
-.main-footer {
-    margin-top: 20px !important;
-}
+      .main-footer {
+        margin-top: 20px !important;
+      }
 
-/* 手机端快捷导航：仅显示图标 */
-.mobile-shortcuts {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    flex: 1;
-    min-width: 0;
-    padding: 0 5px;
-}
+      /* 手机端快捷导航：仅显示图标 */
+      .mobile-shortcuts {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        flex: 1;
+        min-width: 0;
+        padding: 0 5px;
+      }
 
-.mobile-shortcuts a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #60A5FA !important;
-    text-decoration: none;
-    flex: 1;
-    height: 46px;
-}
+      .mobile-shortcuts a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #60a5fa !important;
+        text-decoration: none;
+        flex: 1;
+        height: 46px;
+      }
 
-.mobile-shortcuts a i {
-    font-size: 20px;
-    color: #60A5FA !important;
-}
+      .mobile-shortcuts a i {
+        font-size: 20px;
+        color: #60a5fa !important;
+      }
 
-@media (min-width: 768px) {
-    .mobile-shortcuts {
-        display: none !important;
-    }
-}
+      @media (min-width: 768px) {
+        .mobile-shortcuts {
+          display: none !important;
+        }
+      }
+    </style>
 
-	
-</style>
+    <script>
+      // 强制永久跳转到主域名 inav.ccwu.cc（SEO 301 效果）
+      if (window.location.host === "nav-8v9.pages.dev") {
+        window.location.replace("https://inav.ccwu.cc" + window.location.pathname + window.location.search);
+      }
+    </script>
+  </head>
 
-<script>
-// 强制永久跳转到主域名 inav.ccwu.cc（SEO 301 效果）
-if (window.location.host === 'nav-8v9.pages.dev') {
-  window.location.replace(
-    'https://inav.ccwu.cc' + window.location.pathname + window.location.search
-  );
-}
-</script>	
-	
-</head>
-
-<body class="io-grey-mode">
+  <body class="io-grey-mode">
     <div class="page-container">
-	<div id="sidebar" class="sticky sidebar-nav fade animate-nav" style="width: 170px">
-            <div class="modal-dialog h-100 sidebar-nav-inner">
-                <div class="sidebar-logo border-bottom border-color">
-                    <div class="logo overflow-hidden">
-                        <a href="" class="logo-expanded">
-                            <img src="./assets/images/bt8-expand-light.png" height="40" class="logo-light" alt="我的导航站">
-                            <img src="./assets/images/bt8-expand-dark.png" height="40" class="logo-dark d-none" alt="我的导航站">
-                        </a>
-                        <a href="" class="logo-collapsed">
-                            <img src="./assets/images/bt.jpg" height="40" class="logo-light" alt="我的导航站">
-                            <img src="./assets/images/bt.jpg" height="40" class="logo-dark d-none" alt="我的导航站">
-                        </a>
-                    </div>
-                </div>
-                <div class="sidebar-menu flex-fill">
-                    <div class="sidebar-scroll">
-                        <div class="sidebar-menu-inner">
-                            <ul id="sidebarMenuWrap">
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-<div class="border-top py-2 border-color">
-    <div class="flex-bottom">
-        <ul>
-            <li id="menu-item-237"
-                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-237 sidebar-item">
-                <a href="admin.html" target="_blank">
+      <div id="sidebar" class="sticky sidebar-nav fade animate-nav" style="width: 170px">
+        <div class="modal-dialog h-100 sidebar-nav-inner">
+          <div class="sidebar-logo border-bottom border-color">
+            <div class="logo overflow-hidden">
+              <a href="" class="logo-expanded">
+                <img src="./assets/images/bt8-expand-light.png" height="40" class="logo-light" alt="我的导航站" />
+                <img src="./assets/images/bt8-expand-dark.png" height="40" class="logo-dark d-none" alt="我的导航站" />
+              </a>
+              <a href="" class="logo-collapsed">
+                <img src="./assets/images/bt.jpg" height="40" class="logo-light" alt="我的导航站" />
+                <img src="./assets/images/bt.jpg" height="40" class="logo-dark d-none" alt="我的导航站" />
+              </a>
+            </div>
+          </div>
+          <div class="sidebar-menu flex-fill">
+            <div class="sidebar-scroll">
+              <div class="sidebar-menu-inner">
+                <ul id="sidebarMenuWrap"></ul>
+              </div>
+            </div>
+          </div>
+          <div class="border-top py-2 border-color">
+            <div class="flex-bottom">
+              <ul>
+                <li id="menu-item-237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-237 sidebar-item">
+                  <a href="admin.html" target="_blank">
                     <i class="fas fa-file-upload icon-fw icon-lg mr-2"></i>
-                    <span>网站提交</span></a>
-            </li>
+                    <span>网站提交</span></a
+                  >
+                </li>
 
-			<li id="menu-item-212"
-                 class="menu-item menu-item-type-custom menu-item-object-custom menu-item-212 sidebar-item">
-                 <a href="comment.html" class="smooth">
-					 <i class="fas fa-comments icon-fw icon-lg mr-2"></i>
-                     <span>留言评论</span>
-                 </a>
-            </li>		
-        </ul>
-    </div>
-</div>
+                <li id="menu-item-212" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-212 sidebar-item">
+                  <a href="comment.html" class="smooth">
+                    <i class="fas fa-comments icon-fw icon-lg mr-2"></i>
+                    <span>留言评论</span>
+                  </a>
+                </li>
+              </ul>
             </div>
+          </div>
         </div>
+      </div>
 
-<div class="main-content flex-fill grid-bg">
-    <!-- SVG 图标定义（只写一次，电脑端和手机端复用） -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <!-- 首页：放大（viewBox 变小，图标变大） -->
-    <symbol id="icon-home" viewBox="100 100 1000 1000">
-        <path d="M336.2 571.3h337.9v319.3H336.2z" fill="#2867CE"></path>
-        <path d="M296.3 405.6l185-185c9-9 20.9-13.5 32.7-13.5 11.9 0 23.7 4.5 32.7 13.5l185.7 185.7 194.1 194.1c1.9 1.9 5.1 1.3 6.2-1.1 7.9-17.9 12.1-37.4 12.1-57.5 0-38.1-14.8-73.8-41.7-100.7L614.7 152.6c-55.6-55.5-145.9-55.5-201.5 0L124.9 441C98 467.9 83.2 503.6 83.2 541.7c0 20.1 4.2 39.7 12.1 57.5 1.1 2.4 4.3 3 6.2 1.1l194.8-194.7z" fill="#2867CE"></path>
-        <path d="M201.6 566.2c-5.4 5.4-8.4 12.7-8.4 20.3v230.7c0 54.3 44 98.3 98.3 98.3h103.3c10.4 0 18.9-8.4 18.9-18.9V640.7c0-11.4 14.1-16.5 24.2-16.5h152.3c11.6 0 24.2 6.3 24.2 16.5v255.9c0 10.4 8.4 18.9 18.9 18.9h103.3c54.3 0 98.3-44.1 98.3-98.3V586.5c0-7.6-3-14.9-8.4-20.3L526 265.9c-6.7-6.7-17.4-6.7-24.1 0L201.6 566.2z" fill="#BDD2EF"></path>
-    </symbol>
+      <div class="main-content flex-fill grid-bg">
+        <!-- SVG 图标定义（只写一次，电脑端和手机端复用） -->
+        <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+          <!-- 首页：放大（viewBox 变小，图标变大） -->
+          <symbol id="icon-home" viewBox="100 100 1000 1000">
+            <path d="M336.2 571.3h337.9v319.3H336.2z" fill="#2867CE"></path>
+            <path d="M296.3 405.6l185-185c9-9 20.9-13.5 32.7-13.5 11.9 0 23.7 4.5 32.7 13.5l185.7 185.7 194.1 194.1c1.9 1.9 5.1 1.3 6.2-1.1 7.9-17.9 12.1-37.4 12.1-57.5 0-38.1-14.8-73.8-41.7-100.7L614.7 152.6c-55.6-55.5-145.9-55.5-201.5 0L124.9 441C98 467.9 83.2 503.6 83.2 541.7c0 20.1 4.2 39.7 12.1 57.5 1.1 2.4 4.3 3 6.2 1.1l194.8-194.7z" fill="#2867CE"></path>
+            <path d="M201.6 566.2c-5.4 5.4-8.4 12.7-8.4 20.3v230.7c0 54.3 44 98.3 98.3 98.3h103.3c10.4 0 18.9-8.4 18.9-18.9V640.7c0-11.4 14.1-16.5 24.2-16.5h152.3c11.6 0 24.2 6.3 24.2 16.5v255.9c0 10.4 8.4 18.9 18.9 18.9h103.3c54.3 0 98.3-44.1 98.3-98.3V586.5c0-7.6-3-14.9-8.4-20.3L526 265.9c-6.7-6.7-17.4-6.7-24.1 0L201.6 566.2z" fill="#BDD2EF"></path>
+          </symbol>
 
-    <!-- LinkMind：放大（viewBox 变小，图标变大） -->
-    <symbol id="icon-linkmind" viewBox="100 100 900 900">
-        <path d="M400.221091 751.290182a88.901818 88.901818 0 0 1-125.533091 0l-188.16-188.16a88.901818 88.901818 0 0 1 0-125.533091l188.16-188.16a88.901818 88.901818 0 0 1 125.533091 0l188.16 188.16a88.901818 88.901818 0 0 1 0 125.533091c-11.869091 11.869091-11.869091 31.069091 0 42.845091 11.869091 11.869091 31.069091 11.869091 42.845091 0a149.504 149.504 0 0 0 0-211.223273l-188.16-188.16a149.504 149.504 0 0 0-211.223273 0l-188.16 188.16a149.504 149.504 0 0 0 0 211.223273l188.066909 188.16a149.504 149.504 0 0 0 211.246546 0c11.869091-11.869091 11.869091-31.069091 0-42.821818a30.138182 30.138182 0 0 0-42.775273 0z" fill="#d81e06"></path>
-        <path d="M980.293818 418.024727l-188.16-188.16a149.550545 149.550545 0 0 0-211.269818 0 30.254545 30.254545 0 0 0 13.614545 50.664728 30.254545 30.254545 0 0 0 29.230546-7.819637 88.901818 88.901818 0 0 1 125.579636 0l188.16 188.16a88.901818 88.901818 0 0 1 0 125.533091l-188.16 188.16a88.901818 88.901818 0 0 1-125.579636 0l-188.090182-188.16a88.901818 88.901818 0 0 1 0-125.533091 30.254545 30.254545 0 0 0-13.591273-50.664727 30.254545 30.254545 0 0 0-29.253818 7.819636 149.504 149.504 0 0 0 0 211.223273l188.183273 188.16a149.550545 149.550545 0 0 0 211.246545 0l188.183273-188.16c58.181818-58.414545 58.181818-152.901818-0.093091-211.223273z" fill="#d81e06"></path>
-    </symbol>
+          <!-- LinkMind：放大（viewBox 变小，图标变大） -->
+          <symbol id="icon-linkmind" viewBox="100 100 900 900">
+            <path
+              d="M400.221091 751.290182a88.901818 88.901818 0 0 1-125.533091 0l-188.16-188.16a88.901818 88.901818 0 0 1 0-125.533091l188.16-188.16a88.901818 88.901818 0 0 1 125.533091 0l188.16 188.16a88.901818 88.901818 0 0 1 0 125.533091c-11.869091 11.869091-11.869091 31.069091 0 42.845091 11.869091 11.869091 31.069091 11.869091 42.845091 0a149.504 149.504 0 0 0 0-211.223273l-188.16-188.16a149.504 149.504 0 0 0-211.223273 0l-188.16 188.16a149.504 149.504 0 0 0 0 211.223273l188.066909 188.16a149.504 149.504 0 0 0 211.246546 0c11.869091-11.869091 11.869091-31.069091 0-42.821818a30.138182 30.138182 0 0 0-42.775273 0z"
+              fill="#d81e06"
+            ></path>
+            <path
+              d="M980.293818 418.024727l-188.16-188.16a149.550545 149.550545 0 0 0-211.269818 0 30.254545 30.254545 0 0 0 13.614545 50.664728 30.254545 30.254545 0 0 0 29.230546-7.819637 88.901818 88.901818 0 0 1 125.579636 0l188.16 188.16a88.901818 88.901818 0 0 1 0 125.533091l-188.16 188.16a88.901818 88.901818 0 0 1-125.579636 0l-188.090182-188.16a88.901818 88.901818 0 0 1 0-125.533091 30.254545 30.254545 0 0 0-13.591273-50.664727 30.254545 30.254545 0 0 0-29.253818 7.819636 149.504 149.504 0 0 0 0 211.223273l188.183273 188.16a149.550545 149.550545 0 0 0 211.246545 0l188.183273-188.16c58.181818-58.414545 58.181818-152.901818-0.093091-211.223273z"
+              fill="#d81e06"
+            ></path>
+          </symbol>
 
-    <!-- Library：缩小（viewBox 变大，图标变小） -->
-    <symbol id="icon-library" viewBox="-150 -150 1265 1265">
-		<g transform="translate(0, -60)">
-        <path d="M592 544h192a239.936 239.936 0 1 1-240 240.064v-192a48 48 0 0 1 48-48.064z" fill="#EF5A57"></path>
-        <path d="M240 544h192a48 48 0 0 1 48 48.064v192A240 240 0 1 1 239.936 544z" fill="#3E7FFF"></path>
-        <path d="M784 0a240.064 240.064 0 0 1 0 480h-192a48 48 0 0 1-48-48.064v-192A240 240 0 0 1 784 0z" fill="#FCBF31"></path>
-        <path d="M240 0A240.064 240.064 0 0 1 480 240.064v192a48 48 0 0 1-48.064 47.936h-192a240.064 240.064 0 0 1 0-480z" fill="#44D538"></path>
-		</g>
-    </symbol>
+          <!-- Library：缩小（viewBox 变大，图标变小） -->
+          <symbol id="icon-library" viewBox="-150 -150 1265 1265">
+            <g transform="translate(0, -60)">
+              <path d="M592 544h192a239.936 239.936 0 1 1-240 240.064v-192a48 48 0 0 1 48-48.064z" fill="#EF5A57"></path>
+              <path d="M240 544h192a48 48 0 0 1 48 48.064v192A240 240 0 1 1 239.936 544z" fill="#3E7FFF"></path>
+              <path d="M784 0a240.064 240.064 0 0 1 0 480h-192a48 48 0 0 1-48-48.064v-192A240 240 0 0 1 784 0z" fill="#FCBF31"></path>
+              <path d="M240 0A240.064 240.064 0 0 1 480 240.064v192a48 48 0 0 1-48.064 47.936h-192a240.064 240.064 0 0 1 0-480z" fill="#44D538"></path>
+            </g>
+          </symbol>
 
-    <!-- Blog：缩小（viewBox 变大，图标变小） -->
-    <symbol id="icon-blog" viewBox="-150 -150 1300 1300">
-		<g transform="translate(0, -60)">
-        <path d="M320 409.6c-57.6 0-108.8 12.8-160 38.4V256c0-38.4-32-64-76.8-64S12.8 217.6 12.8 256v480C25.6 896 160 1017.6 320 1017.6c166.4 0 307.2-134.4 307.2-307.2S486.4 409.6 320 409.6z m0 473.6c-83.2 0-153.6-57.6-166.4-134.4 0-12.8-6.4-25.6-6.4-38.4 0-25.6 6.4-51.2 12.8-70.4C192 576 249.6 537.6 320 537.6c96 0 172.8 76.8 172.8 172.8S416 883.2 320 883.2zM761.6 595.2c-32 0-57.6-25.6-57.6-57.6 0-128-108.8-230.4-236.8-230.4-32 6.4-57.6-19.2-57.6-51.2s25.6-57.6 57.6-57.6c185.6-6.4 352 147.2 352 339.2 0 32-25.6 57.6-57.6 57.6z" fill="#00B1FF"></path>
-        <path d="M953.6 595.2c-32 0-57.6-25.6-57.6-57.6 0-115.2-44.8-217.6-128-300.8-83.2-76.8-192-115.2-307.2-115.2-32 0-57.6-25.6-57.6-57.6s25.6-57.6 57.6-57.6c147.2 0 281.6 51.2 384 153.6 102.4 102.4 160 236.8 166.4 377.6 0 32-25.6 57.6-57.6 57.6z" fill="#00B1FF"></path>
-		</g>
-    </symbol>
-</svg>
+          <!-- Blog：缩小（viewBox 变大，图标变小） -->
+          <symbol id="icon-blog" viewBox="-150 -150 1300 1300">
+            <g transform="translate(0, -60)">
+              <path
+                d="M320 409.6c-57.6 0-108.8 12.8-160 38.4V256c0-38.4-32-64-76.8-64S12.8 217.6 12.8 256v480C25.6 896 160 1017.6 320 1017.6c166.4 0 307.2-134.4 307.2-307.2S486.4 409.6 320 409.6z m0 473.6c-83.2 0-153.6-57.6-166.4-134.4 0-12.8-6.4-25.6-6.4-38.4 0-25.6 6.4-51.2 12.8-70.4C192 576 249.6 537.6 320 537.6c96 0 172.8 76.8 172.8 172.8S416 883.2 320 883.2zM761.6 595.2c-32 0-57.6-25.6-57.6-57.6 0-128-108.8-230.4-236.8-230.4-32 6.4-57.6-19.2-57.6-51.2s25.6-57.6 57.6-57.6c185.6-6.4 352 147.2 352 339.2 0 32-25.6 57.6-57.6 57.6z"
+                fill="#00B1FF"
+              ></path>
+              <path d="M953.6 595.2c-32 0-57.6-25.6-57.6-57.6 0-115.2-44.8-217.6-128-300.8-83.2-76.8-192-115.2-307.2-115.2-32 0-57.6-25.6-57.6-57.6s25.6-57.6 57.6-57.6c147.2 0 281.6 51.2 384 153.6 102.4 102.4 160 236.8 166.4 377.6 0 32-25.6 57.6-57.6 57.6z" fill="#00B1FF"></path>
+            </g>
+          </symbol>
+        </svg>
 
-    <div class="big-header-banner">
-        <div id="header" class="page-header sticky">
+        <div class="big-header-banner">
+          <div id="header" class="page-header sticky">
             <div class="navbar navbar-expand-md">
-                <div class="container-fluid p-0">
-                    <a href="" class="navbar-brand d-md-none" title="我的导航站">
-                        <img src="./assets/images/bt.png" class="logo-light" alt="我的导航站">
-                        <img src="./assets/images/bt.png" class="logo-dark d-none" alt="我的导航站">
-                    </a>
-                    <div class="collapse navbar-collapse order-2 order-md-1">
-                        <div class="header-mini-btn">
-                            <label>
-                                <input id="mini-button" type="checkbox">
-                                <svg viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                                    <path class="line--1" d="M0 40h62c18 0 18-20-17 5L31 55"></path>
-                                    <path class="line--2" d="M0 50h80"></path>
-                                    <path class="line--3" d="M0 60h62c18 0 18-20-17-5L31 45"></path>
-                                </svg>
-                            </label>
-                        </div>
-                        <ul class="navbar-nav site-menu" style="margin-right: 16px;">
-							<!-- 首页 -->
-							<li>
-								<a href="./" title="首页" aria-label="首页">
-									<svg class="icon" width="32" height="32"><use href="#icon-home"></use></svg>
-								</a>
-								<ul class="sub-menu"></ul>
-							</li>
+              <div class="container-fluid p-0">
+                <a href="" class="navbar-brand d-md-none" title="我的导航站">
+                  <img src="./assets/images/bt.png" class="logo-light" alt="我的导航站" />
+                  <img src="./assets/images/bt.png" class="logo-dark d-none" alt="我的导航站" />
+                </a>
+                <div class="collapse navbar-collapse order-2 order-md-1">
+                  <div class="header-mini-btn">
+                    <label>
+                      <input id="mini-button" type="checkbox" />
+                      <svg viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path class="line--1" d="M0 40h62c18 0 18-20-17 5L31 55"></path>
+                        <path class="line--2" d="M0 50h80"></path>
+                        <path class="line--3" d="M0 60h62c18 0 18-20-17-5L31 45"></path>
+                      </svg>
+                    </label>
+                  </div>
+                  <ul class="navbar-nav site-menu" style="margin-right: 16px">
+                    <!-- 首页 -->
+                    <li>
+                      <a href="./" title=".首页" aria-label=".首页">
+                        <svg class="icon" width="32" height="32"><use href="#icon-home"></use></svg>
+                      </a>
+                      <ul class="sub-menu"></ul>
+                    </li>
 
-							<!-- LinkMind -->
-							<li>
-								<a href="./linkmind/" target="_blank" title="LinkMind" aria-label="LinkMind">
-									<svg class="icon" width="32" height="32"><use href="#icon-linkmind"></use></svg>
-								</a>
-								<ul class="sub-menu"></ul>
-							</li>
+                    <!-- LinkMind -->
+                    <li>
+                      <a href="./linkmind/" target="_blank" title=".LinkMind" aria-label=".LinkMind">
+                        <svg class="icon" width="32" height="32"><use href="#icon-linkmind"></use></svg>
+                      </a>
+                      <ul class="sub-menu"></ul>
+                    </li>
 
-							<!-- Library -->
-							<li>
-								<a href="https://mycc.mcck.ccwu.cc/" target="_blank" title="Library" aria-label="Library">
-									<svg class="icon" width="32" height="32"><use href="#icon-library"></use></svg>
-								</a>
-								<ul class="sub-menu"></ul>
-							</li>
-							
-							<!-- 博客 -->
-							<li>
-								<a href="https://wdblog.cc.cd/blog/" target="_blank" title="Blog" aria-label="Blog">
-									<svg class="icon" width="32" height="32"><use href="#icon-blog"></use></svg>
-								</a>
-								<ul class="sub-menu"></ul>
-							</li>
-						</ul>
+                    <!-- Library -->
+                    <li>
+                      <a href="https://mycc.mcck.ccwu.cc/" target="_blank" title=".My Library" aria-label=".My Library">
+                        <svg class="icon" width="32" height="32"><use href="#icon-library"></use></svg>
+                      </a>
+                      <ul class="sub-menu"></ul>
+                    </li>
 
-                    </div>
-
-					<!-- 手机端快捷导航 -->
-<div class="mobile-shortcuts d-md-none">
-    <a href="./" title="首页" aria-label="首页">
-        <svg class="icon" width="32" height="32"><use href="#icon-home"></use></svg>
-    </a>
-    <a href="./linkmind/" target="_blank" title="LinkMind" aria-label="LinkMind">
-        <svg class="icon" width="32" height="32"><use href="#icon-linkmind"></use></svg>
-    </a>
-    <a href="https://mycc.mcck.ccwu.cc/" target="_blank" title="Library" aria-label="Library">
-        <svg class="icon" width="32" height="32"><use href="#icon-library"></use></svg>
-    </a>
-    <a href="https://wdblog.cc.cd/blog/" target="_blank" title="Blog" aria-label="Blog">
-        <svg class="icon" width="32" height="32"><use href="#icon-blog"></use></svg>
-    </a>
-</div>
-
-
-
-					
-                    <ul class="nav navbar-menu text-xs order-1 order-md-2">
-						<li class="nav-search ml-3 ml-md-4">
-                           <a href="javascript:" id="focus-site-search"><i class="iconfont icon-search icon-2x"></i></a>
-                        </li>
-                        <li class="nav-item d-md-none mobile-menu ml-3 ml-md-4">
-                            <a href="javascript:" id="sidebar-switch" data-toggle="modal"
-                                data-target="#sidebar"><i class="iconfont icon-classification icon-2x"></i></a>
-                        </li>
-                    </ul>
+                    <!-- 博客 -->
+                    <li>
+                      <a href="https://wdblog.cc.cd/blog/" target="_blank" title=".My Blog" aria-label=".My Blog">
+                        <svg class="icon" width="32" height="32"><use href="#icon-blog"></use></svg>
+                      </a>
+                      <ul class="sub-menu"></ul>
+                    </li>
+                  </ul>
                 </div>
+
+                <!-- 手机端快捷导航 -->
+                <div class="mobile-shortcuts d-md-none">
+                  <a href="./" title="首页" aria-label="首页">
+                    <svg class="icon" width="32" height="32"><use href="#icon-home"></use></svg>
+                  </a>
+                  <a href="./linkmind/" target="_blank" title="LinkMind" aria-label="LinkMind">
+                    <svg class="icon" width="32" height="32"><use href="#icon-linkmind"></use></svg>
+                  </a>
+                  <a href="https://mycc.mcck.ccwu.cc/" target="_blank" title="Library" aria-label="Library">
+                    <svg class="icon" width="32" height="32"><use href="#icon-library"></use></svg>
+                  </a>
+                  <a href="https://wdblog.cc.cd/blog/" target="_blank" title="Blog" aria-label="Blog">
+                    <svg class="icon" width="32" height="32"><use href="#icon-blog"></use></svg>
+                  </a>
+                </div>
+
+                <ul class="nav navbar-menu text-xs order-1 order-md-2">
+                  <li class="nav-search ml-3 ml-md-4">
+                    <a href="javascript:" id="focus-site-search"><i class="iconfont icon-search icon-2x"></i></a>
+                  </li>
+                  <li class="nav-item d-md-none mobile-menu ml-3 ml-md-4">
+                    <a href="javascript:" id="sidebar-switch" data-toggle="modal" data-target="#sidebar"><i class="iconfont icon-classification icon-2x"></i></a>
+                  </li>
+                </ul>
+              </div>
             </div>
+          </div>
+          <div class="placeholder" style="height: 74px"></div>
         </div>
-        <div class="placeholder" style="height:74px"></div>
-    </div>
 
-<div class="header-big post-top css-color mb-4" id="search-bg" style="">
-    <div class="s-search">
-        <div id="search" class="s-search mx-auto">
-            <div id="search-list-menu" class="hide-type-list">
+        <div class="header-big post-top css-color mb-4" id="search-bg" style="">
+          <div class="s-search">
+            <div id="search" class="s-search mx-auto">
+              <div id="search-list-menu" class="hide-type-list">
                 <div class="s-type text-center">
-                    <div class="s-type-list big">
-                        <div class="anchor" style="position: absolute; left: 50%; opacity: 0;"></div>
-<label for="type-local" data-id="group-local" onclick="triggerSearch()"><span>站内</span></label>
-<label for="type-baidu" data-id="group-a" onclick="clearSiteSearch()"><span>常用</span></label>
-<label for="type-baidu1" data-id="group-b" onclick="clearSiteSearch()"><span>搜索</span></label>
-<label for="type-whois" data-id="group-c" onclick="clearSiteSearch()"><span>工具</span></label>
-<label for="type-zhihu" data-id="group-d" onclick="clearSiteSearch()"><span>社区</span></label>
-<label for="type-taobao1" data-id="group-e" onclick="clearSiteSearch()"><span>生活</span></label>
-<label for="type-boss" data-id="group-f" onclick="clearSiteSearch()"><span>求职</span></label>
-                    </div>
+                  <div class="s-type-list big">
+                    <div class="anchor" style="position: absolute; left: 50%; opacity: 0"></div>
+                    <label for="type-local" data-id="group-local" onclick="triggerSearch()"><span>站内</span></label>
+                    <label for="type-baidu" data-id="group-a" onclick="clearSiteSearch()"><span>常用</span></label>
+                    <label for="type-baidu1" data-id="group-b" onclick="clearSiteSearch()"><span>搜索</span></label>
+                    <label for="type-whois" data-id="group-c" onclick="clearSiteSearch()"><span>工具</span></label>
+                    <label for="type-zhihu" data-id="group-d" onclick="clearSiteSearch()"><span>社区</span></label>
+                    <label for="type-taobao1" data-id="group-e" onclick="clearSiteSearch()"><span>生活</span></label>
+                    <label for="type-boss" data-id="group-f" onclick="clearSiteSearch()"><span>求职</span></label>
+                  </div>
                 </div>
-            </div>
-<form action="https://www.baidu.com?s=" method="get" target="_blank" class="super-search-fm" style="display: flex; align-items: center;">
-    <input type="text" id="search-text" class="form-control smart-tips search-key"
-        zhannei="" placeholder="选择「站内」可搜索本站工具卡片" 
-        style="
-            outline: none !important;
-            border: none !important;
-            box-shadow: none !important;
-            background: #fff !important;
-            padding: 0 16px !important;
-            height: 46px !important;
-            flex: 1 !important;
-            border-radius: 0 !important;
-            color: #333 !important;
-            font-size: 16px !important;
-            line-height: 46px !important;
-        " 
-        autocomplete="off">
-    
-    <button class="submit" type="submit" style="
-        background-color: #1677FF !important;
-        border: none !important;
-        width: 60px !important;
-        height: 46px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        border-radius: 0 !important;
-        margin-left: -5px !important;
-    ">
-        <i class="iconfont icon-search" style="color:white !important; font-size: 18px !important;"></i>
-    </button>
-</form>
-            <div id="search-list" class="hide-type-list">
+              </div>
+              <form action="https://www.baidu.com?s=" method="get" target="_blank" class="super-search-fm" style="display: flex; align-items: center">
+                <input type="text" id="search-text" class="form-control smart-tips search-key" zhannei="" placeholder="选择「站内」可搜索本站工具卡片" style="outline: none !important; border: none !important; box-shadow: none !important; background: #fff !important; padding: 0 16px !important; height: 46px !important; flex: 1 !important; border-radius: 0 !important; color: #333 !important; font-size: 16px !important; line-height: 46px !important" autocomplete="off" />
+
+                <button class="submit" type="submit" style="background-color: #1677ff !important; border: none !important; width: 60px !important; height: 46px !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 0 !important; margin-left: -5px !important">
+                  <i class="iconfont icon-search" style="color: white !important; font-size: 18px !important"></i>
+                </button>
+              </form>
+              <div id="search-list" class="hide-type-list">
                 <div class="search-group group-local">
-                    <ul class="search-type">
-                        <li>
-                            <input hidden type="radio" name="type" id="type-local" value="local"
-                                data-placeholder="选择「站内」输入即可自动检索本站工具卡片...">
-                            <label for="type-local"><span class="text-muted">站内搜索</span></label>
-                        </li>
-                    </ul>
+                  <ul class="search-type">
+                    <li>
+                      <input hidden type="radio" name="type" id="type-local" value="local" data-placeholder="选择「站内」输入即可自动检索本站工具卡片..." />
+                      <label for="type-local"><span class="text-muted">站内搜索</span></label>
+                    </li>
+                  </ul>
                 </div>
                 <div class="search-group group-a">
-                    <ul class="search-type">
-                        <li><input hidden="" type="radio" name="type" checked="checked" id="type-baidu"
-                                value="https://www.baidu.com/s?wd=" data-placeholder="百度一下，你就知道">
-                            <label for="type-baidu"><span class="text-muted">百度</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-bing"
-                                value="https://cn.bing.com/search?q=" data-placeholder="微软 Bing 搜索">
-                            <label for="type-bing"><span class="text-muted">必应</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-google"
-                                value="https://www.google.com/search?q=" data-placeholder="谷歌搜索">
-                            <label for="type-google"><span class="text-muted">谷歌</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-anaconda"
-                                value="https://anaconda.org/search?q=" data-placeholder="Anaconda 软件搜索">
-                            <label for="type-anaconda"><span class="text-muted">软件</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-cnki"
-                                value="https://kns.cnki.net/kns8s/defaultresult/index?crossids=YSTT4HG0%2CLSTPFY1C%2CJUP3MUPD%2CMPMFIG1A%2CWQ0UVIAA%2CBLZOG7CK%2CPWFIRAGL%2CEMRPGLPA%2CNLBO1Z6R%2CNN3FJMUV&korder=SU&kw=" data-placeholder="知网搜索：文章关键字">
-                            <label for="type-cnki"><span class="text-muted">知网</span></label>
-                        </li>
-                    </ul>
+                  <ul class="search-type">
+                    <li>
+                      <input hidden="" type="radio" name="type" checked="checked" id="type-baidu" value="https://www.baidu.com/s?wd=" data-placeholder="百度一下，你就知道" />
+                      <label for="type-baidu"><span class="text-muted">百度</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-bing" value="https://cn.bing.com/search?q=" data-placeholder="微软 Bing 搜索" />
+                      <label for="type-bing"><span class="text-muted">必应</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-google" value="https://www.google.com/search?q=" data-placeholder="谷歌搜索" />
+                      <label for="type-google"><span class="text-muted">谷歌</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-anaconda" value="https://anaconda.org/search?q=" data-placeholder="Anaconda 软件搜索" />
+                      <label for="type-anaconda"><span class="text-muted">软件</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-cnki" value="https://kns.cnki.net/kns8s/defaultresult/index?crossids=YSTT4HG0%2CLSTPFY1C%2CJUP3MUPD%2CMPMFIG1A%2CWQ0UVIAA%2CBLZOG7CK%2CPWFIRAGL%2CEMRPGLPA%2CNLBO1Z6R%2CNN3FJMUV&korder=SU&kw=" data-placeholder="知网搜索：文章关键字" />
+                      <label for="type-cnki"><span class="text-muted">知网</span></label>
+                    </li>
+                  </ul>
                 </div>
                 <div class="search-group group-b">
-                    <ul class="search-type">
-                        <li><input hidden="" type="radio" name="type" id="type-baidu1"
-                                value="https://www.baidu.com/s?wd=" data-placeholder="百度一下，你就知道">
-                            <label for="type-baidu1"><span class="text-muted">百度</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-google1"
-                                value="https://www.google.com/search?q=" data-placeholder="谷歌搜索">
-                            <label for="type-google1"><span class="text-muted">谷歌</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-360"
-                                value="https://www.so.com/s?q=" data-placeholder="360 好搜">
-                            <label for="type-360"><span class="text-muted">360</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-sogo"
-                                value="https://www.sogou.com/web?query=" data-placeholder="搜狗搜索">
-                            <label for="type-sogo"><span class="text-muted">搜狗</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-bing1"
-                                value="https://cn.bing.com/search?q=" data-placeholder="微软 Bing 搜索">
-                            <label for="type-bing1"><span class="text-muted">必应</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-sm"
-                                value="https://yz.m.sm.cn/s?q=" data-placeholder="UC 移动端搜索">
-                            <label for="type-sm"><span class="text-muted">神马</span></label>
-                        </li>
-                    </ul>
+                  <ul class="search-type">
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-baidu1" value="https://www.baidu.com/s?wd=" data-placeholder="百度一下，你就知道" />
+                      <label for="type-baidu1"><span class="text-muted">百度</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-google1" value="https://www.google.com/search?q=" data-placeholder="谷歌搜索" />
+                      <label for="type-google1"><span class="text-muted">谷歌</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-360" value="https://www.so.com/s?q=" data-placeholder="360 好搜" />
+                      <label for="type-360"><span class="text-muted">360</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-sogo" value="https://www.sogou.com/web?query=" data-placeholder="搜狗搜索" />
+                      <label for="type-sogo"><span class="text-muted">搜狗</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-bing1" value="https://cn.bing.com/search?q=" data-placeholder="微软 Bing 搜索" />
+                      <label for="type-bing1"><span class="text-muted">必应</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-sm" value="https://yz.m.sm.cn/s?q=" data-placeholder="UC 移动端搜索" />
+                      <label for="type-sm"><span class="text-muted">神马</span></label>
+                    </li>
+                  </ul>
                 </div>
                 <div class="search-group group-c">
-                    <ul class="search-type">
-                        <li><input hidden="" type="radio" name="type" id="type-br"
-                                value="https://rank.chinaz.com/all/" data-placeholder="请输入网址(不带https://)">
-                            <label for="type-br"><span class="text-muted">权重查询</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-links"
-                                value="https://link.chinaz.com/" data-placeholder="请输入网址(不带https://)">
-                            <label for="type-links"><span class="text-muted">友链检测</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-whois"
-                                value="https://who.is/whois/" data-placeholder="请输入网址(不带https://)">
-                            <label for="type-whois"><span class="text-muted">域名信息查询</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-ping"
-                                value="https://ping.chinaz.com/" data-placeholder="请输入网址(不带https://)">
-                            <label for="type-ping"><span class="text-muted">PING 检测</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-404"
-                                value="https://tool.chinaz.com/Links/?DAddress=" data-placeholder="请输入网址(不带https://)">
-                            <label for="type-404"><span class="text-muted">死链检测</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-ciku"
-                                value="https://www.ciku5.com/s?wd=" data-placeholder="请输入关键词">
-                            <label for="type-ciku"><span class="text-muted">关键词挖掘</span></label>
-                        </li>
-                    </ul>
+                  <ul class="search-type">
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-br" value="https://rank.chinaz.com/all/" data-placeholder="请输入网址(不带https://)" />
+                      <label for="type-br"><span class="text-muted">权重查询</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-links" value="https://link.chinaz.com/" data-placeholder="请输入网址(不带https://)" />
+                      <label for="type-links"><span class="text-muted">友链检测</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-whois" value="https://who.is/whois/" data-placeholder="请输入网址(不带https://)" />
+                      <label for="type-whois"><span class="text-muted">域名信息查询</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-ping" value="https://ping.chinaz.com/" data-placeholder="请输入网址(不带https://)" />
+                      <label for="type-ping"><span class="text-muted">PING 检测</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-404" value="https://tool.chinaz.com/Links/?DAddress=" data-placeholder="请输入网址(不带https://)" />
+                      <label for="type-404"><span class="text-muted">死链检测</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-ciku" value="https://www.ciku5.com/s?wd=" data-placeholder="请输入关键词" />
+                      <label for="type-ciku"><span class="text-muted">关键词挖掘</span></label>
+                    </li>
+                  </ul>
                 </div>
                 <div class="search-group group-d">
-                    <ul class="search-type">
-                        <li><input hidden="" type="radio" name="type" id="type-zhihu"
-                                value="https://www.zhihu.com/search?type=content&q=" data-placeholder="知乎">
-                            <label for="type-zhihu"><span class="text-muted">知乎</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-wechat"
-                                value="https://weixin.sogou.com/weixin?type=2&query=" data-placeholder="微信">
-                            <label for="type-wechat"><span class="text-muted">微信</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-weibo"
-                                value="https://s.weibo.com/weibo/" data-placeholder="微博">
-                            <label for="type-weibo"><span class="text-muted">微博</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-douban"
-                                value="https://www.douban.com/search?q=" data-placeholder="豆瓣">
-                            <label for="type-douban"><span class="text-muted">豆瓣</span></label>
-                        </li>
-                    </ul>
+                  <ul class="search-type">
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-zhihu" value="https://www.zhihu.com/search?type=content&q=" data-placeholder="知乎" />
+                      <label for="type-zhihu"><span class="text-muted">知乎</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-wechat" value="https://weixin.sogou.com/weixin?type=2&query=" data-placeholder="微信" />
+                      <label for="type-wechat"><span class="text-muted">微信</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-weibo" value="https://s.weibo.com/weibo/" data-placeholder="微博" />
+                      <label for="type-weibo"><span class="text-muted">微博</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-douban" value="https://www.douban.com/search?q=" data-placeholder="豆瓣" />
+                      <label for="type-douban"><span class="text-muted">豆瓣</span></label>
+                    </li>
+                  </ul>
                 </div>
                 <div class="search-group group-e">
-                    <ul class="search-type">
-                        <li><input hidden="" type="radio" name="type" id="type-taobao1"
-                                value="https://s.taobao.com/search?q=" data-placeholder="淘宝">
-                            <label for="type-taobao1"><span class="text-muted">淘宝</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-jd"
-                                value="https://search.jd.com/Search?keyword=" data-placeholder="京东">
-                            <label for="type-jd"><span class="text-muted">京东</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-xiachufang"
-                                value="https://www.xiachufang.com/search/?keyword=" data-placeholder="下厨房">
-                            <label for="type-xiachufang"><span class="text-muted">下厨房</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-xiangha"
-                                value="https://www.xiangha.com/so/?q=caipu&s=" data-placeholder="香哈菜谱">
-                            <label for="type-xiangha"><span class="text-muted">香哈菜谱</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-12306"
-                                value="https://www.12306.cn/?" data-placeholder="12306">
-                            <label for="type-12306"><span class="text-muted">12306</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-qunar"
-                                value="https://www.qunar.com/?" data-placeholder="去哪儿">
-                            <label for="type-qunar"><span class="text-muted">去哪儿</span></label>
-                        </li>
-                    </ul>
+                  <ul class="search-type">
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-taobao1" value="https://s.taobao.com/search?q=" data-placeholder="淘宝" />
+                      <label for="type-taobao1"><span class="text-muted">淘宝</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-jd" value="https://search.jd.com/Search?keyword=" data-placeholder="京东" />
+                      <label for="type-jd"><span class="text-muted">京东</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-xiachufang" value="https://www.xiachufang.com/search/?keyword=" data-placeholder="下厨房" />
+                      <label for="type-xiachufang"><span class="text-muted">下厨房</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-xiangha" value="https://www.xiangha.com/so/?q=caipu&s=" data-placeholder="香哈菜谱" />
+                      <label for="type-xiangha"><span class="text-muted">香哈菜谱</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-12306" value="https://www.12306.cn/?" data-placeholder="12306" />
+                      <label for="type-12306"><span class="text-muted">12306</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-qunar" value="https://www.qunar.com/?" data-placeholder="去哪儿" />
+                      <label for="type-qunar"><span class="text-muted">去哪儿</span></label>
+                    </li>
+                  </ul>
                 </div>
                 <div class="search-group group-f">
-                    <ul class="search-type">
-                        <li><input hidden="" type="radio" name="type" id="type-boss"
-                                value="https://www.zhipin.com/web/geek/jobs?query=" data-placeholder="BOSS直聘">
-                            <label for="type-boss"><span class="text-muted">BOSS直聘</span></label>
-                        </li>						
-                        <li><input hidden="" type="radio" name="type" id="type-zhaopin"
-                                value="https://sou.zhaopin.com/jobs/searchresult.ashx?kw=" data-placeholder="智联招聘">
-                            <label for="type-zhaopin"><span class="text-muted">智联招聘</span></label>
-                        </li>	
-                        <li><input hidden="" type="radio" name="type" id="type-51job"
-                                value="https://search.51job.com/?" data-placeholder="前程无忧">
-                            <label for="type-51job"><span class="text-muted">前程无忧</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-lagou"
-                                value="https://www.lagou.com/jobs/list_" data-placeholder="拉钩网">
-                            <label for="type-lagou"><span class="text-muted">拉钩网</span></label>
-                        </li>
-                        <li><input hidden="" type="radio" name="type" id="type-liepin"
-                                value="https://www.liepin.com/zhaopin/?key=" data-placeholder="猎聘网">
-                            <label for="type-liepin"><span class="text-muted">猎聘网</span></label>
-                        </li>
-                    </ul>
+                  <ul class="search-type">
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-boss" value="https://www.zhipin.com/web/geek/jobs?query=" data-placeholder="BOSS直聘" />
+                      <label for="type-boss"><span class="text-muted">BOSS直聘</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-zhaopin" value="https://sou.zhaopin.com/jobs/searchresult.ashx?kw=" data-placeholder="智联招聘" />
+                      <label for="type-zhaopin"><span class="text-muted">智联招聘</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-51job" value="https://search.51job.com/?" data-placeholder="前程无忧" />
+                      <label for="type-51job"><span class="text-muted">前程无忧</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-lagou" value="https://www.lagou.com/jobs/list_" data-placeholder="拉钩网" />
+                      <label for="type-lagou"><span class="text-muted">拉钩网</span></label>
+                    </li>
+                    <li>
+                      <input hidden="" type="radio" name="type" id="type-liepin" value="https://www.liepin.com/zhaopin/?key=" data-placeholder="猎聘网" />
+                      <label for="type-liepin"><span class="text-muted">猎聘网</span></label>
+                    </li>
+                  </ul>
                 </div>
-			</div>
-            <div class="card search-smart-tips search-hot-text">
+              </div>
+              <div class="card search-smart-tips search-hot-text">
                 <ul id="word" style="display: none"></ul>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
-</div>
-<div id="content" class="content-site customize-site">
-	<div id="site-search-empty" class="site-search-empty" style="display: none; color: #dc3545; font-weight: bold; margin-top: -20px; padding-bottom: 15px;">
-    没有找到匹配的卡片，请换个关键词试试。
-</div>
-</div>
-
-<div class="content-site customize-site">
-    <h4 class="text-gray text-lg mb-4">
-        <i class="iconfont icon-book-mark-line icon-lg mr-2"></i>
-        <span id="friendlink-title">科学上网</span>
-    </h4>
-    <div class="friendlink text-xs card">
-        <div class="card-body" id="friendlink-links">
-            <!-- 链接会从配置文件自动渲染在这里 -->
+        <div id="content" class="content-site customize-site">
+          <div id="site-search-empty" class="site-search-empty" style="display: none; color: #dc3545; font-weight: bold; margin-top: -20px; padding-bottom: 15px">没有找到匹配的卡片，请换个关键词试试。</div>
         </div>
-    </div>
-</div>
 
-<script>
-// 友情链接：无小点 + 强制渲染版
-async function renderFriendLinks() {
-  const linkContainer = document.getElementById('friendlink-links');
-  const titleEl = document.getElementById('friendlink-title');
+        <div class="content-site customize-site">
+          <h4 class="text-gray text-lg mb-4">
+            <i class="iconfont icon-book-mark-line icon-lg mr-2"></i>
+            <span id="friendlink-title">科学上网</span>
+          </h4>
+          <div class="friendlink text-xs card">
+            <div class="card-body" id="friendlink-links">
+              <!-- 链接会从配置文件自动渲染在这里 -->
+            </div>
+          </div>
+        </div>
 
-  try {
-    // 1. 读取配置
-	const res = await fetch('./nav-config.json?t=' + Date.now());
-    if (!res.ok) throw new Error('配置文件加载失败');
-    const config = await res.json();
+        <script>
+          // 友情链接：无小点 + 强制渲染版
+          async function renderFriendLinks() {
+            const linkContainer = document.getElementById("friendlink-links");
+            const titleEl = document.getElementById("friendlink-title");
 
-    // 2. 找到友情链接分类
-    const friendLinkCat = config.categories.find(cat => cat.id === 'friendlink');
-    if (!friendLinkCat) throw new Error('未找到friendlink分类');
+            try {
+              // 1. 读取配置
+              const res = await fetch("./nav-config.json?t=" + Date.now());
+              if (!res.ok) throw new Error("配置文件加载失败");
+              const config = await res.json();
 
-    // 3. 设置标题
-    titleEl.textContent = friendLinkCat.name;
+              // 2. 找到友情链接分类
+              const friendLinkCat = config.categories.find((cat) => cat.id === "friendlink");
+              if (!friendLinkCat) throw new Error("未找到friendlink分类");
 
-    // 4. 清空容器
-    linkContainer.innerHTML = '';
+              // 3. 设置标题
+              titleEl.textContent = friendLinkCat.name;
 
-    // 5. 没有链接的提示
-    if (!friendLinkCat.sites || friendLinkCat.sites.length === 0) {
-      linkContainer.innerHTML = '<span class="text-muted">暂无链接</span>';
-      return;
-    }
+              // 4. 清空容器
+              linkContainer.innerHTML = "";
 
-    // 6. 渲染链接（完全不加任何符号，只用CSS控制间距）
-    friendLinkCat.sites.forEach((site) => {
-      const a = document.createElement('a');
-      a.href = site.url;
-      a.target = '_blank';
-      a.textContent = site.name;
-      a.style.display = 'inline-block';
-      a.style.marginRight = '15px'; // 用右边距做间隔，不会有任何字符
-      linkContainer.appendChild(a);
-    });
+              // 5. 没有链接的提示
+              if (!friendLinkCat.sites || friendLinkCat.sites.length === 0) {
+                linkContainer.innerHTML = '<span class="text-muted">暂无链接</span>';
+                return;
+              }
 
-  } catch (err) {
-    // 出错时显示错误信息，方便排查
-    linkContainer.innerHTML = `<span class="text-danger">渲染失败：${err.message}</span>`;
-    console.error('友情链接错误:', err);
-  }
-}
+              // 6. 渲染链接（完全不加任何符号，只用CSS控制间距）
+              friendLinkCat.sites.forEach((site) => {
+                const a = document.createElement("a");
+                a.href = site.url;
+                a.target = "_blank";
+                a.textContent = site.name;
+                a.style.display = "inline-block";
+                a.style.marginRight = "15px"; // 用右边距做间隔，不会有任何字符
+                linkContainer.appendChild(a);
+              });
+            } catch (err) {
+              // 出错时显示错误信息，方便排查
+              linkContainer.innerHTML = `<span class="text-danger">渲染失败：${err.message}</span>`;
+              console.error("友情链接错误:", err);
+            }
+          }
 
-// 页面加载完成后执行
-document.addEventListener('DOMContentLoaded', renderFriendLinks);
-</script>
+          // 页面加载完成后执行
+          document.addEventListener("DOMContentLoaded", renderFriendLinks);
+        </script>
 
         <footer class="main-footer footer-type-1 text-xs">
-            <div id="footer-tools" class="d-flex flex-column">
-                <a href="javascript:" id="go-to-up" class="btn rounded-circle go-up m-1" rel="go-top">
-                    <i class="iconfont icon-to-up"></i>
-                </a>
-				<a href="javascript:" id="footer-focus-search" class="btn rounded-circle m-1" rel="search">
-                    <i class="iconfont icon-search"></i>
-                </a>
-                <a href="javascript:" onclick="switchNightMode()" class="btn rounded-circle switch-dark-mode m-1" id="yejian"
-                    data-toggle="tooltip" data-placement="left" title="日间模式">
-                    <i class="mode-ico iconfont icon-night"></i>
-                </a>
-            </div>
-            <div class="footer-inner">
-                <div class="footer-text">我的导航网站|内容源自互联网，如有侵权请电邮：maiclezxd@gmail.com <br/>© 2023-2026 京ICP备2023018588号</div>
-				<div id="runtime" style="text-align:center;margin:20px 0;color:#39C5BB;font-size:13px;letter-spacing:1px;text-shadow:0 0 5px #39C5BB;"></div>
-            </div>
+          <div id="footer-tools" class="d-flex flex-column">
+            <a href="javascript:" id="go-to-up" class="btn rounded-circle go-up m-1" rel="go-top">
+              <i class="iconfont icon-to-up"></i>
+            </a>
+            <a href="javascript:" id="footer-focus-search" class="btn rounded-circle m-1" rel="search">
+              <i class="iconfont icon-search"></i>
+            </a>
+            <a href="javascript:" onclick="switchNightMode()" class="btn rounded-circle switch-dark-mode m-1" id="yejian" data-toggle="tooltip" data-placement="left" title="日间模式">
+              <i class="mode-ico iconfont icon-night"></i>
+            </a>
+          </div>
+          <div class="footer-inner">
+            <div class="footer-text">我的导航网站|内容源自互联网，如有侵权请电邮：maiclezxd@gmail.com <br />© 2023-2026 京ICP备2023018588号</div>
+            <div id="runtime" style="text-align: center; margin: 20px 0; color: #39c5bb; font-size: 13px; letter-spacing: 1px; text-shadow: 0 0 5px #39c5bb"></div>
+          </div>
         </footer>
+      </div>
     </div>
-</div>
 
-<script src="./assets/js/jquery.ui.touch-punch.min-0.2.2.js" defer></script>
-<script src="./assets/js/clipboard.min-5.6.2.js" defer></script>
-<script src="./assets/js/tooltip-extend.js" defer></script>
+    <script src="./assets/js/jquery.ui.touch-punch.min-0.2.2.js" defer></script>
+    <script src="./assets/js/clipboard.min-5.6.2.js" defer></script>
+    <script src="./assets/js/tooltip-extend.js" defer></script>
 
-<script>
-var theme = {
-    "ajaxurl": "",
-    "addico": "https://nav.baidu.cn/wp-content/themes/onenav/images/add.png",
-    "order": "asc",
-    "formpostion": "top",
-    "defaultclass": "io-grey-mode",
-    "isCustomize": "1",
-    "icourl": "",
-    "icopng": ".png",
-    "urlformat": "1",
-    "customizemax": "10",
-    "newWindow": "0",
-    "lazyload": "1",
-    "minNav": "1",
-    "loading": "1",
-    "hotWords": "baidu",
-    "classColumns": " col-sm-6 col-md-4 col-xl-5a col-xxl-6a ",
-    "apikey": "TWpBeU1UVTNOekk1TWpVMEIvZ1M2bFVIQllUMmxsV1dZelkxQTVPVzB3BNWW04UW04eldGQmxhM3BNWW14bVNtWk4="
-};
-</script>
+    <script>
+      var theme = {
+        ajaxurl: "",
+        addico: "https://nav.baidu.cn/wp-content/themes/onenav/images/add.png",
+        order: "asc",
+        formpostion: "top",
+        defaultclass: "io-grey-mode",
+        isCustomize: "1",
+        icourl: "",
+        icopng: ".png",
+        urlformat: "1",
+        customizemax: "10",
+        newWindow: "0",
+        lazyload: "1",
+        minNav: "1",
+        loading: "1",
+        hotWords: "baidu",
+        classColumns: " col-sm-6 col-md-4 col-xl-5a col-xxl-6a ",
+        apikey: "TWpBeU1UVTNOekk1TWpVMEIvZ1M2bFVIQllUMmxsV1dZelkxQTVPVzB3BNWW04UW04eldGQmxhM3BNWW14bVNtWk4=",
+      };
+    </script>
 
-<script src="./assets/js/popper.min.js" defer></script>
-<script src="./assets/js/bootstrap.min-4.3.1.js" defer></script>
-<script src="./assets/js/theia-sticky-sidebar-1.5.0.js" defer></script>
-<script src="./assets/js/lazyload.min-12.4.0.js" defer></script>
-<script src="./assets/js/fancybox.min-3.5.7.js" defer></script>
-<script src="./assets/js/app-anim.js" defer></script>	
+    <script src="./assets/js/popper.min.js" defer></script>
+    <script src="./assets/js/bootstrap.min-4.3.1.js" defer></script>
+    <script src="./assets/js/theia-sticky-sidebar-1.5.0.js" defer></script>
+    <script src="./assets/js/lazyload.min-12.4.0.js" defer></script>
+    <script src="./assets/js/fancybox.min-3.5.7.js" defer></script>
+    <script src="./assets/js/app-anim.js" defer></script>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const searchInput = document.getElementById("search-text");
-    const topBtn = document.getElementById("focus-site-search");
-    const bottomBtn = document.getElementById("footer-focus-search");
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById("search-text");
+        const topBtn = document.getElementById("focus-site-search");
+        const bottomBtn = document.getElementById("footer-focus-search");
 
-    function goSearch() {
-        if (!searchInput) return;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        setTimeout(() => {
+        function goSearch() {
+          if (!searchInput) return;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setTimeout(() => {
             searchInput.focus();
             searchInput.select();
-        }, 400);
-    }
+          }, 400);
+        }
 
-    if (topBtn) topBtn.onclick = goSearch;
-    if (bottomBtn) bottomBtn.onclick = goSearch;
-});
-</script>
+        if (topBtn) topBtn.onclick = goSearch;
+        if (bottomBtn) bottomBtn.onclick = goSearch;
+      });
+    </script>
 
-<script type="text/javascript">
-    $(document).ready(function(){
-        var siteWelcome = $('#loading');
-        siteWelcome.addClass('close');
-        setTimeout(function() {
-            siteWelcome.remove();
-        }, 600);
-    });
-</script>
-
-<script>
-    $(document).ready(function(){
+    <script type="text/javascript">
+      $(document).ready(function () {
+        var siteWelcome = $("#loading");
+        siteWelcome.addClass("close");
         setTimeout(function () {
-            if ($('a.smooth[href="' + window.location.hash + '"]')[0]) {
-                $('a.smooth[href="' + window.location.hash + '"]').click();
-            }else if (window.location.hash != '') {
-                $("html, body").animate({
-                    scrollTop: $(window.location.hash).offset().top - 90
-                }, {
-                    duration: 500,
-                    easing: "swing"
-                });
-            }
+          siteWelcome.remove();
+        }, 600);
+      });
+    </script>
+
+    <script>
+      $(document).ready(function () {
+        setTimeout(function () {
+          if ($('a.smooth[href="' + window.location.hash + '"]')[0]) {
+            $('a.smooth[href="' + window.location.hash + '"]').click();
+          } else if (window.location.hash != "") {
+            $("html, body").animate(
+              {
+                scrollTop: $(window.location.hash).offset().top - 90,
+              },
+              {
+                duration: 500,
+                easing: "swing",
+              },
+            );
+          }
         }, 300);
-        $(document).on('click','a.smooth',function(ev) {
-            if($('#sidebar').hasClass('show') && !$(this).hasClass('change-href')){
-                $('#sidebar').modal('toggle');
-            }
-            if($(this).attr("href").substr(0, 1) == "#"){
-                $("html, body").animate({
-                    scrollTop: $($(this).attr("href")).offset().top - 90
-                }, {
-                    duration: 500,
-                    easing: "swing"
-                });
-            }
-            if($(this).hasClass('go-search-btn')){
-                $('#search-text').focus();
-            }
-            if(!$(this).hasClass('change-href')){
-                var menu =  $("a"+$(this).attr("href"));
-                menu.click();
-                toTarget(menu.parent().parent(),true,true);
-            }
+        $(document).on("click", "a.smooth", function (ev) {
+          if ($("#sidebar").hasClass("show") && !$(this).hasClass("change-href")) {
+            $("#sidebar").modal("toggle");
+          }
+          if ($(this).attr("href").substr(0, 1) == "#") {
+            $("html, body").animate(
+              {
+                scrollTop: $($(this).attr("href")).offset().top - 90,
+              },
+              {
+                duration: 500,
+                easing: "swing",
+              },
+            );
+          }
+          if ($(this).hasClass("go-search-btn")) {
+            $("#search-text").focus();
+          }
+          if (!$(this).hasClass("change-href")) {
+            var menu = $("a" + $(this).attr("href"));
+            menu.click();
+            toTarget(menu.parent().parent(), true, true);
+          }
         });
 
         // ✅ 核心：侧边栏子菜单 展开/收起 交互（原版功能100%恢复）
-        $(document).on('click', '.sidebar-item > a.change-href', function(e) {
-            e.preventDefault();
-            $(this).next('ul').toggleClass('show');
+        $(document).on("click", ".sidebar-item > a.change-href", function (e) {
+          e.preventDefault();
+          $(this).next("ul").toggleClass("show");
         });
-    });
-</script>
+      });
+    </script>
 
-<script>
-var night = document.cookie.replace(/(?:(?:^|.*;\s*)night\s*\=\s*([^;]*).*$)|^.*$/, "$1") || '0';
-if (night === '1') {
-    document.body.classList.remove('io-grey-mode');
-    document.body.classList.add('io-black-mode');
-} else {
-    document.body.classList.remove('io-black-mode');
-    document.body.classList.add('io-grey-mode');
-}
+    <script>
+      var night = document.cookie.replace(/(?:(?:^|.*;\s*)night\s*\=\s*([^;]*).*$)|^.*$/, "$1") || "0";
+      if (night === "1") {
+        document.body.classList.remove("io-grey-mode");
+        document.body.classList.add("io-black-mode");
+      } else {
+        document.body.classList.remove("io-black-mode");
+        document.body.classList.add("io-grey-mode");
+      }
 
-$(document).ready(function () {
-    if (night === '1') {
-        $(".switch-dark-mode").attr("data-original-title", "日间模式");
-        $(".mode-ico").removeClass("icon-night").addClass("icon-light");
-    } else {
-        $(".switch-dark-mode").attr("data-original-title", "夜间模式");
-        $(".mode-ico").removeClass("icon-light").addClass("icon-night");
-    }
-});
-
-$("#search-bg").css("background-image", "url(assets/images/bg-dna.jpg)");
-
-function switchNightMode() {
-    var night = document.cookie.replace(/(?:(?:^|.*;\s*)night\s*\=\s*([^;]*).*$)|^.*$/, "$1") || '0';
-    if (night === '0') {
-        $("#search-bg").css("background-image", "url(assets/images/bg-dna.jpg)");
-        document.body.classList.remove('io-grey-mode');
-        document.body.classList.add('io-black-mode');
-        document.cookie = "night=1;path=/";
-        $(".switch-dark-mode").attr("data-original-title", "日间模式");
-        $(".mode-ico").removeClass("icon-night").addClass("icon-light");
-    } else {
-        $("#search-bg").css("background-image", "url(assets/images/bg-dna.jpg)");
-        document.body.classList.remove('io-black-mode');
-        document.body.classList.add('io-grey-mode');
-        document.cookie = "night=0;path=/";
-        $(".switch-dark-mode").attr("data-original-title", "夜间模式");
-        $(".mode-ico").removeClass("icon-light").addClass("icon-night");
-    }
-}
-</script>
-
-<script>
-function updateRuntime() {
-    const startTime = new Date("2023-03-17T00:00:00+08:00");
-    const now = new Date();
-    const diff = now - startTime;
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor(diff / (1000 * 60 * 60) % 24);
-    const minutes = Math.floor(diff / (1000 * 60) % 60);
-    const seconds = Math.floor(diff / 1000 % 60);
-    function pad(n) { return n < 10 ? '0' + n : n; }
-    const runtime = document.getElementById("runtime");
-    if (runtime) runtime.innerText = `⏱️ 已稳定运行 ${days}天 ${pad(hours)}时 ${pad(minutes)}分 ${pad(seconds)}秒`;
-}
-setInterval(updateRuntime, 1000);
-updateRuntime();
-</script>
-
-<script>
-$(function () {
-    $('input[name="type"]').on('change', function () {
-        var val = $(this).val();
-        var placeholderText = $(this).data('placeholder');
-        if (val === 'local') {
-            $('.super-search-fm').attr('onsubmit', 'return false');
-            $('#search-text').attr('placeholder', '选择「站内」输入即可自动检索本站工具卡片...');
+      $(document).ready(function () {
+        if (night === "1") {
+          $(".switch-dark-mode").attr("data-original-title", "日间模式");
+          $(".mode-ico").removeClass("icon-night").addClass("icon-light");
         } else {
-            $('.super-search-fm').removeAttr('onsubmit');
-            $('#search-text').attr('placeholder', placeholderText);
+          $(".switch-dark-mode").attr("data-original-title", "夜间模式");
+          $(".mode-ico").removeClass("icon-light").addClass("icon-night");
         }
-    });
+      });
 
-    $('#search-text').on('input', function () {
-        if ($('#type-local').is(':checked')) {
+      $("#search-bg").css("background-image", "url(assets/images/bg-dna.jpg)");
+
+      function switchNightMode() {
+        var night = document.cookie.replace(/(?:(?:^|.*;\s*)night\s*\=\s*([^;]*).*$)|^.*$/, "$1") || "0";
+        if (night === "0") {
+          $("#search-bg").css("background-image", "url(assets/images/bg-dna.jpg)");
+          document.body.classList.remove("io-grey-mode");
+          document.body.classList.add("io-black-mode");
+          document.cookie = "night=1;path=/";
+          $(".switch-dark-mode").attr("data-original-title", "日间模式");
+          $(".mode-ico").removeClass("icon-night").addClass("icon-light");
+        } else {
+          $("#search-bg").css("background-image", "url(assets/images/bg-dna.jpg)");
+          document.body.classList.remove("io-black-mode");
+          document.body.classList.add("io-grey-mode");
+          document.cookie = "night=0;path=/";
+          $(".switch-dark-mode").attr("data-original-title", "夜间模式");
+          $(".mode-ico").removeClass("icon-light").addClass("icon-night");
+        }
+      }
+    </script>
+
+    <script>
+      function updateRuntime() {
+        const startTime = new Date("2023-03-17T00:00:00+08:00");
+        const now = new Date();
+        const diff = now - startTime;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+        function pad(n) {
+          return n < 10 ? "0" + n : n;
+        }
+        const runtime = document.getElementById("runtime");
+        if (runtime) runtime.innerText = `⏱️ 已稳定运行 ${days}天 ${pad(hours)}时 ${pad(minutes)}分 ${pad(seconds)}秒`;
+      }
+      setInterval(updateRuntime, 1000);
+      updateRuntime();
+    </script>
+
+    <script>
+      $(function () {
+        $('input[name="type"]').on("change", function () {
+          var val = $(this).val();
+          var placeholderText = $(this).data("placeholder");
+          if (val === "local") {
+            $(".super-search-fm").attr("onsubmit", "return false");
+            $("#search-text").attr("placeholder", "选择「站内」输入即可自动检索本站工具卡片...");
+          } else {
+            $(".super-search-fm").removeAttr("onsubmit");
+            $("#search-text").attr("placeholder", placeholderText);
+          }
+        });
+
+        $("#search-text").on("input", function () {
+          if ($("#type-local").is(":checked")) {
             var kw = $(this).val().toLowerCase().trim();
             if (kw) {
-                $('.url-card').filter(function () {
-                    $(this).toggle($(this).text().toLowerCase().includes(kw));
-                });
-                var showNum = $('.url-card:visible').length;
-                $('#site-search-empty').toggle(showNum === 0);
+              $(".url-card").filter(function () {
+                $(this).toggle($(this).text().toLowerCase().includes(kw));
+              });
+              var showNum = $(".url-card:visible").length;
+              $("#site-search-empty").toggle(showNum === 0);
             } else {
-                $('.url-card').show();
-                $('#site-search-empty').hide();
+              $(".url-card").show();
+              $("#site-search-empty").hide();
             }
-        }
-    });
-});
-</script>
+          }
+        });
+      });
+    </script>
 
-<script>	
-function triggerSearch() {
-    setTimeout(function() {
-        $('#type-local').prop('checked', true);
-        $('#search-text').trigger('input');
-    }, 50);
-}
-function clearSiteSearch() {
-    $('.url-card').show();
-    $('#site-search-empty').hide();
-}
-</script>
+    <script>
+      function triggerSearch() {
+        setTimeout(function () {
+          $("#type-local").prop("checked", true);
+          $("#search-text").trigger("input");
+        }, 50);
+      }
+      function clearSiteSearch() {
+        $(".url-card").show();
+        $("#site-search-empty").hide();
+      }
+    </script>
 
+    <script>
+      let navConfig = {};
+      async function initNav() {
+        const res = await fetch("./nav-config.json?t=" + Date.now());
+        navConfig = await res.json();
+        renderSidebar();
+        renderContent();
+      }
 
-<script>
-let navConfig = {};
-async function initNav(){
-	const res = await fetch('./nav-config.json?t=' + Date.now());
-    navConfig = await res.json();
-    renderSidebar();
-    renderContent();
-}
+      // ✅ 动态渲染侧边栏：完整还原 change‑href、箭头、子菜单结构
+      function renderSidebar() {
+        let html = "";
+        navConfig.categories.forEach((cat) => {
+          // 跳过科学上网，侧边栏不显示
+          if (cat.id === "friendlink") return;
 
-// ✅ 动态渲染侧边栏：完整还原 change‑href、箭头、子菜单结构
-function renderSidebar(){
-    let html = "";
-    navConfig.categories.forEach(cat=>{
-        // 跳过科学上网，侧边栏不显示
-        if (cat.id === 'friendlink') return;
-
-        if(!cat.subCategories){
+          if (!cat.subCategories) {
             html += `
             <li class="sidebar-item">
                 <a href="#${cat.id}" class="smooth">
@@ -825,7 +791,7 @@ function renderSidebar(){
                 </a>
             </li>
             `;
-        }else{
+          } else {
             html += `
             <li class="sidebar-item">
                 <a href="#${cat.id}" class="smooth change-href" data-change="#${cat.id}">
@@ -835,43 +801,41 @@ function renderSidebar(){
                 </a>
                 <ul>
             `;
-            cat.subCategories.forEach(sub=>{
-                html += `
+            cat.subCategories.forEach((sub) => {
+              html += `
                 <li><a href="#${sub.id}" class="smooth"><span>${sub.name}</span></a></li>
                 `;
             });
             html += `</ul></li>`;
-        }
-    });
-    document.getElementById("sidebarMenuWrap").innerHTML = html;
-}
+          }
+        });
+        document.getElementById("sidebarMenuWrap").innerHTML = html;
+      }
 
+      // ✅ 动态渲染内容区：1:1还原原版卡片样式（跳过friendlink分类）
+      function renderContent() {
+        let html = "";
+        navConfig.categories.forEach((cat) => {
+          // 关键修改：跳过id为friendlink的分类，避免生成卡片
+          if (cat.id === "friendlink") return;
 
-// ✅ 动态渲染内容区：1:1还原原版卡片样式（跳过friendlink分类）
-function renderContent(){
-    let html = "";
-    navConfig.categories.forEach(cat=>{
-        // 关键修改：跳过id为friendlink的分类，避免生成卡片
-        if (cat.id === 'friendlink') return;
-
-        if(cat.sites && cat.sites.length>0){
+          if (cat.sites && cat.sites.length > 0) {
             html += renderBlock(cat);
-        }
-        if(cat.subCategories && cat.subCategories.length>0){
-            cat.subCategories.forEach(sub=>{
-                if(sub.sites && sub.sites.length>0){
-                    html += renderBlock(sub);
-                }
+          }
+          if (cat.subCategories && cat.subCategories.length > 0) {
+            cat.subCategories.forEach((sub) => {
+              if (sub.sites && sub.sites.length > 0) {
+                html += renderBlock(sub);
+              }
             });
-        }
-    });
-    document.getElementById("content").innerHTML = document.getElementById("site-search-empty").outerHTML + html;
-}
+          }
+        });
+        document.getElementById("content").innerHTML = document.getElementById("site-search-empty").outerHTML + html;
+      }
 
-
-// ✅ 还原原版区块标题 + 卡片布局
-function renderBlock(item){
-    let html = `
+      // ✅ 还原原版区块标题 + 卡片布局
+      function renderBlock(item) {
+        let html = `
     <div class="d-flex flex-fill">
         <h4 class="text-gray text-lg mb-4" id="${item.id}">
             <i class="site-tag iconfont icon-tag icon-lg mr-1"></i>
@@ -881,16 +845,16 @@ function renderBlock(item){
     </div>
     <div class="row">
     `;
-    item.sites.forEach(site=>{
-        html += `
+        item.sites.forEach((site) => {
+          html += `
 <div class="url-card col-6 col-sm-6 col-md-4 col-xl-5a col-xxl-6a"><div class="url-body default"><a href="${site.url}" target="_blank" data-id="" data-url="${site.url}" class="card no-c mb-4" data-toggle="tooltip" data-placement="bottom" data-original-title="${site.desc}"><div class="card-body"><div class="url-content d-flex align-items-center"><div class="url-img mr-2 d-flex align-items-center justify-content-center"><img class="lazy" src="${site.logo}" data-src="${site.logo}" onerror="javascript:this.src='assets/images/logos/default.webp'" alt="${site.name}"></div><div class="url-info flex-fill"><div class="text-sm overflowClip_1"><strong>${site.name}</strong></div><p class="overflowClip_1 m-0 text-muted text-xs">${site.desc}</p></div></div></div></a><a href="${site.url}" class="togo text-center text-muted is-views" data-toggle="tooltip" data-placement="right" title="直达" rel="nofollow"><i class="iconfont icon-goto"></i></a></div></div>
         `;
-    });
-    html += `</div><br/>`;
-    return html;
-}
+        });
+        html += `</div><br/>`;
+        return html;
+      }
 
-window.onload = initNav;
-</script>
-</body>
+      window.onload = initNav;
+    </script>
+  </body>
 </html>
