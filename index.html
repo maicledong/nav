@@ -2,7 +2,6 @@
 <html lang="zh-CN">
   <head>
     <meta name="generator" content="Hugo 0.121.0" />
-
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -86,6 +85,7 @@
           display: none !important;
         }
       }
+      
       /* 只在手机端生效：压缩搜索框下方的高度 */
       @media (max-width: 768px) {
         /* 1. 缩小灰色背景区域的底部内边距 */
@@ -104,11 +104,11 @@
           margin-top: -15px !important;
         }
 
-        /* 👇 新增：让“常用工具”标题往下移一点 */
+        /* 让“常用工具”标题往下移一点 */
         #content > .d-flex > h4, 
         #content h4.text-gray {
-          margin-top: 5px !important;  /* 数值越大，标题越往下 */
-          margin-bottom: 12px !important; /* 顺便调整一下它和卡片的间距，让整体更协调 */
+          margin-top: 5px !important;  
+          margin-bottom: 12px !important; 
         }
       }      
     </style>
@@ -169,26 +169,17 @@
       <div class="main-content flex-fill grid-bg">
         <!-- SVG 图标定义（只写一次，电脑端和手机端复用） -->
         <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
-          <!-- 首页：放大（viewBox 变小，图标变大） -->
           <symbol id="icon-home" viewBox="100 100 1000 1000">
             <path d="M336.2 571.3h337.9v319.3H336.2z" fill="#2867CE"></path>
             <path d="M296.3 405.6l185-185c9-9 20.9-13.5 32.7-13.5 11.9 0 23.7 4.5 32.7 13.5l185.7 185.7 194.1 194.1c1.9 1.9 5.1 1.3 6.2-1.1 7.9-17.9 12.1-37.4 12.1-57.5 0-38.1-14.8-73.8-41.7-100.7L614.7 152.6c-55.6-55.5-145.9-55.5-201.5 0L124.9 441C98 467.9 83.2 503.6 83.2 541.7c0 20.1 4.2 39.7 12.1 57.5 1.1 2.4 4.3 3 6.2 1.1l194.8-194.7z" fill="#2867CE"></path>
             <path d="M201.6 566.2c-5.4 5.4-8.4 12.7-8.4 20.3v230.7c0 54.3 44 98.3 98.3 98.3h103.3c10.4 0 18.9-8.4 18.9-18.9V640.7c0-11.4 14.1-16.5 24.2-16.5h152.3c11.6 0 24.2 6.3 24.2 16.5v255.9c0 10.4 8.4 18.9 18.9 18.9h103.3c54.3 0 98.3-44.1 98.3-98.3V586.5c0-7.6-3-14.9-8.4-20.3L526 265.9c-6.7-6.7-17.4-6.7-24.1 0L201.6 566.2z" fill="#BDD2EF"></path>
           </symbol>
 
-          <!-- LinkMind：放大（viewBox 变小，图标变大） -->
           <symbol id="icon-linkmind" viewBox="100 100 900 900">
-            <path
-              d="M400.221091 751.290182a88.901818 88.901818 0 0 1-125.533091 0l-188.16-188.16a88.901818 88.901818 0 0 1 0-125.533091l188.16-188.16a88.901818 88.901818 0 0 1 125.533091 0l188.16 188.16a88.901818 88.901818 0 0 1 0 125.533091c-11.869091 11.869091-11.869091 31.069091 0 42.845091 11.869091 11.869091 31.069091 11.869091 42.845091 0a149.504 149.504 0 0 0 0-211.223273l-188.16-188.16a149.504 149.504 0 0 0-211.223273 0l-188.16 188.16a149.504 149.504 0 0 0 0 211.223273l188.066909 188.16a149.504 149.504 0 0 0 211.246546 0c11.869091-11.869091 11.869091-31.069091 0-42.821818a30.138182 30.138182 0 0 0-42.775273 0z"
-              fill="#d81e06"
-            ></path>
-            <path
-              d="M980.293818 418.024727l-188.16-188.16a149.550545 149.550545 0 0 0-211.269818 0 30.254545 30.254545 0 0 0 13.614545 50.664728 30.254545 30.254545 0 0 0 29.230546-7.819637 88.901818 88.901818 0 0 1 125.579636 0l188.16 188.16a88.901818 88.901818 0 0 1 0 125.533091l-188.16 188.16a88.901818 88.901818 0 0 1-125.579636 0l-188.090182-188.16a88.901818 88.901818 0 0 1 0-125.533091 30.254545 30.254545 0 0 0-13.591273-50.664727 30.254545 30.254545 0 0 0-29.253818 7.819636 149.504 149.504 0 0 0 0 211.223273l188.183273 188.16a149.550545 149.550545 0 0 0 211.246545 0l188.183273-188.16c58.181818-58.414545 58.181818-152.901818-0.093091-211.223273z"
-              fill="#d81e06"
-            ></path>
+            <path d="M400.221091 751.290182a88.901818 88.901818 0 0 1-125.533091 0l-188.16-188.16a88.901818 88.901818 0 0 1 0-125.533091l188.16-188.16a88.901818 88.901818 0 0 1 125.533091 0l188.16 188.16a88.901818 88.901818 0 0 1 0 125.533091c-11.869091 11.869091-11.869091 31.069091 0 42.845091 11.869091 11.869091 31.069091 11.869091 42.845091 0a149.504 149.504 0 0 0 0-211.223273l-188.16-188.16a149.504 149.504 0 0 0-211.223273 0l-188.16 188.16a149.504 149.504 0 0 0 0 211.223273l188.066909 188.16a149.504 149.504 0 0 0 211.246546 0c11.869091-11.869091 11.869091-31.069091 0-42.821818a30.138182 30.138182 0 0 0-42.775273 0z" fill="#d81e06"></path>
+            <path d="M980.293818 418.024727l-188.16-188.16a149.550545 149.550545 0 0 0-211.269818 0 30.254545 30.254545 0 0 0 13.614545 50.664728 30.254545 30.254545 0 0 0 29.230546-7.819637 88.901818 88.901818 0 0 1 125.579636 0l188.16 188.16a88.901818 88.901818 0 0 1 0 125.533091l-188.16 188.16a88.901818 88.901818 0 0 1-125.579636 0l-188.090182-188.16a88.901818 88.901818 0 0 1 0-125.533091 30.254545 30.254545 0 0 0-13.591273-50.664727 30.254545 30.254545 0 0 0-29.253818 7.819636 149.504 149.504 0 0 0 0 211.223273l188.183273 188.16a149.550545 149.550545 0 0 0 211.246545 0l188.183273-188.16c58.181818-58.414545 58.181818-152.901818-0.093091-211.223273z" fill="#d81e06"></path>
           </symbol>
 
-          <!-- Library：缩小（viewBox 变大，图标变小） -->
           <symbol id="icon-library" viewBox="-150 -150 1265 1265">
             <g transform="translate(0, -60)">
               <path d="M592 544h192a239.936 239.936 0 1 1-240 240.064v-192a48 48 0 0 1 48-48.064z" fill="#EF5A57"></path>
@@ -198,13 +189,9 @@
             </g>
           </symbol>
 
-          <!-- Blog：缩小（viewBox 变大，图标变小） -->
           <symbol id="icon-blog" viewBox="-150 -150 1300 1300">
             <g transform="translate(0, -60)">
-              <path
-                d="M320 409.6c-57.6 0-108.8 12.8-160 38.4V256c0-38.4-32-64-76.8-64S12.8 217.6 12.8 256v480C25.6 896 160 1017.6 320 1017.6c166.4 0 307.2-134.4 307.2-307.2S486.4 409.6 320 409.6z m0 473.6c-83.2 0-153.6-57.6-166.4-134.4 0-12.8-6.4-25.6-6.4-38.4 0-25.6 6.4-51.2 12.8-70.4C192 576 249.6 537.6 320 537.6c96 0 172.8 76.8 172.8 172.8S416 883.2 320 883.2zM761.6 595.2c-32 0-57.6-25.6-57.6-57.6 0-128-108.8-230.4-236.8-230.4-32 6.4-57.6-19.2-57.6-51.2s25.6-57.6 57.6-57.6c185.6-6.4 352 147.2 352 339.2 0 32-25.6 57.6-57.6 57.6z"
-                fill="#00B1FF"
-              ></path>
+              <path d="M320 409.6c-57.6 0-108.8 12.8-160 38.4V256c0-38.4-32-64-76.8-64S12.8 217.6 12.8 256v480C25.6 896 160 1017.6 320 1017.6c166.4 0 307.2-134.4 307.2-307.2S486.4 409.6 320 409.6z m0 473.6c-83.2 0-153.6-57.6-166.4-134.4 0-12.8-6.4-25.6-6.4-38.4 0-25.6 6.4-51.2 12.8-70.4C192 576 249.6 537.6 320 537.6c96 0 172.8 76.8 172.8 172.8S416 883.2 320 883.2zM761.6 595.2c-32 0-57.6-25.6-57.6-57.6 0-128-108.8-230.4-236.8-230.4-32 6.4-57.6-19.2-57.6-51.2s25.6-57.6 57.6-57.6c185.6-6.4 352 147.2 352 339.2 0 32-25.6 57.6-57.6 57.6z" fill="#00B1FF"></path>
               <path d="M953.6 595.2c-32 0-57.6-25.6-57.6-57.6 0-115.2-44.8-217.6-128-300.8-83.2-76.8-192-115.2-307.2-115.2-32 0-57.6-25.6-57.6-57.6s25.6-57.6 57.6-57.6c147.2 0 281.6 51.2 384 153.6 102.4 102.4 160 236.8 166.4 377.6 0 32-25.6 57.6-57.6 57.6z" fill="#00B1FF"></path>
             </g>
           </symbol>
@@ -230,31 +217,24 @@
                     </label>
                   </div>
                   <ul class="navbar-nav site-menu" style="margin-right: 16px">
-                    <!-- 首页 -->
                     <li>
                       <a href="./" title=".首页" aria-label=".首页">
                         <svg class="icon" width="32" height="32"><use href="#icon-home"></use></svg>
                       </a>
                       <ul class="sub-menu"></ul>
                     </li>
-
-                    <!-- LinkMind -->
                     <li>
                       <a href="./linkmind/" target="_blank" title=".LinkMind" aria-label=".LinkMind">
                         <svg class="icon" width="32" height="32"><use href="#icon-linkmind"></use></svg>
                       </a>
                       <ul class="sub-menu"></ul>
                     </li>
-
-                    <!-- Library -->
                     <li>
                       <a href="https://mycc.mcck.ccwu.cc/" target="_blank" title=".My Library" aria-label=".My Library">
                         <svg class="icon" width="32" height="32"><use href="#icon-library"></use></svg>
                       </a>
                       <ul class="sub-menu"></ul>
                     </li>
-
-                    <!-- 博客 -->
                     <li>
                       <a href="https://wdblog.cc.cd/blog/" target="_blank" title=".My Blog" aria-label=".My Blog">
                         <svg class="icon" width="32" height="32"><use href="#icon-blog"></use></svg>
@@ -264,7 +244,6 @@
                   </ul>
                 </div>
 
-                <!-- 手机端快捷导航 -->
                 <div class="mobile-shortcuts d-md-none">
                   <a href="./" title="首页" aria-label="首页">
                     <svg class="icon" width="32" height="32"><use href="#icon-home"></use></svg>
@@ -311,15 +290,12 @@
                   </div>
                 </div>
               </div>
-<form action="https://www.baidu.com?s=" method="get" target="_blank" class="super-search-fm" style="display: flex; align-items: center; background: #fff; border-radius: 24px; overflow: hidden; padding: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); height: 48px;">
-  <!-- 搜索输入框 -->
-  <input type="text" id="search-text" class="form-control smart-tips search-key" zhannei="" placeholder="选择「站内」只检索本站工具" style="outline: none !important; border: none !important; box-shadow: none !important; background: transparent !important; padding: 0 16px !important; height: 100% !important; flex: 1 !important; color: #333 !important; font-size: 14px !important; line-height: 48px !important" autocomplete="off" />
-
-  <!-- 搜索按钮：纯色背景、直角、撑满高度 -->
-  <button class="submit" type="submit" style="background-color: #1677ff !important; border: none !important; width: 64px !important; height: 100% !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 0 !important; margin: 0 !important; flex-shrink: 0 !important; cursor: pointer;">
-    <i class="iconfont icon-search" style="color: white !important; font-size: 18px !important"></i>
-  </button>
-</form>
+              <form action="https://www.baidu.com?s=" method="get" target="_blank" class="super-search-fm" style="display: flex; align-items: center; background: #fff; border-radius: 24px; overflow: hidden; padding: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); height: 48px;">
+                <input type="text" id="search-text" class="form-control smart-tips search-key" zhannei="" placeholder="选择「站内」只检索本站工具" style="outline: none !important; border: none !important; box-shadow: none !important; background: transparent !important; padding: 0 16px !important; height: 100% !important; flex: 1 !important; color: #333 !important; font-size: 14px !important; line-height: 48px !important" autocomplete="off" />
+                <button class="submit" type="submit" style="background-color: #1677ff !important; border: none !important; width: 64px !important; height: 100% !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 0 !important; margin: 0 !important; flex-shrink: 0 !important; cursor: pointer;">
+                  <i class="iconfont icon-search" style="color: white !important; font-size: 18px !important"></i>
+                </button>
+              </form>
               <div id="search-list" class="hide-type-list">
                 <div class="search-group group-local">
                   <ul class="search-type">
@@ -499,58 +475,120 @@
           </h4>
           <div class="friendlink text-xs card">
             <div class="card-body" id="friendlink-links">
-              <!-- 链接会从配置文件自动渲染在这里 -->
             </div>
           </div>
         </div>
 
         <script>
-          // 友情链接：无小点 + 强制渲染版
-          async function renderFriendLinks() {
+          let navConfig = {};
+          async function initNav() {
+            const res = await fetch("./nav-config.json?t=" + Date.now());
+            navConfig = await res.json();
+            renderSidebar();
+            renderContent();
+            await renderFriendLinks(navConfig); 
+          }
+
+          async function renderFriendLinks(config) {
             const linkContainer = document.getElementById("friendlink-links");
             const titleEl = document.getElementById("friendlink-title");
-
             try {
-              // 1. 读取配置
-              const res = await fetch("./nav-config.json?t=" + Date.now());
-              if (!res.ok) throw new Error("配置文件加载失败");
-              const config = await res.json();
-
-              // 2. 找到友情链接分类
               const friendLinkCat = config.categories.find((cat) => cat.id === "friendlink");
               if (!friendLinkCat) throw new Error("未找到friendlink分类");
-
-              // 3. 设置标题
               titleEl.textContent = friendLinkCat.name;
-
-              // 4. 清空容器
               linkContainer.innerHTML = "";
-
-              // 5. 没有链接的提示
               if (!friendLinkCat.sites || friendLinkCat.sites.length === 0) {
                 linkContainer.innerHTML = '<span class="text-muted">暂无链接</span>';
                 return;
               }
-
-              // 6. 渲染链接（完全不加任何符号，只用CSS控制间距）
               friendLinkCat.sites.forEach((site) => {
                 const a = document.createElement("a");
                 a.href = site.url;
                 a.target = "_blank";
                 a.textContent = site.name;
                 a.style.display = "inline-block";
-                a.style.marginRight = "15px"; // 用右边距做间隔，不会有任何字符
+                a.style.marginRight = "15px";
                 linkContainer.appendChild(a);
               });
             } catch (err) {
-              // 出错时显示错误信息，方便排查
               linkContainer.innerHTML = `<span class="text-danger">渲染失败：${err.message}</span>`;
               console.error("友情链接错误:", err);
             }
           }
 
-          // 页面加载完成后执行
-          window.addEventListener("load", renderFriendLinks);
+          function renderSidebar() {
+            let html = "";
+            navConfig.categories.forEach((cat) => {
+              if (cat.id === "friendlink") return;
+              if (!cat.subCategories) {
+                html += `
+                <li class="sidebar-item">
+                    <a href="#${cat.id}" class="smooth">
+                        <i class="${cat.icon} fa-lg icon-fw icon-lg mr-2"></i>
+                        <span>${cat.name}</span>
+                    </a>
+                </li>
+                `;
+              } else {
+                html += `
+                <li class="sidebar-item">
+                    <a href="#${cat.id}" class="smooth change-href" data-change="#${cat.id}">
+                        <i class="${cat.icon} fa-lg icon-fw icon-lg mr-2"></i>
+                        <span>${cat.name}</span>
+                        <i class="iconfont icon-arrow-r-m sidebar-more text-sm"></i>
+                    </a>
+                    <ul>
+                `;
+                cat.subCategories.forEach((sub) => {
+                  html += `
+                    <li><a href="#${sub.id}" class="smooth"><span>${sub.name}</span></a></li>
+                    `;
+                });
+                html += `</ul></li>`;
+              }
+            });
+            document.getElementById("sidebarMenuWrap").innerHTML = html;
+          }
+
+          function renderContent() {
+            let html = "";
+            navConfig.categories.forEach((cat) => {
+              if (cat.id === "friendlink") return;
+              if (cat.sites && cat.sites.length > 0) {
+                html += renderBlock(cat);
+              }
+              if (cat.subCategories && cat.subCategories.length > 0) {
+                cat.subCategories.forEach((sub) => {
+                  if (sub.sites && sub.sites.length > 0) {
+                    html += renderBlock(sub);
+                  }
+                });
+              }
+            });
+            document.getElementById("content").innerHTML = document.getElementById("site-search-empty").outerHTML + html;
+          }
+
+          function renderBlock(item) {
+            let html = `
+            <div class="d-flex flex-fill">
+                <h4 class="text-gray text-lg mb-4" id="${item.id}">
+                    <i class="site-tag iconfont icon-tag icon-lg mr-1"></i>
+                    ${item.name}
+                </h4>
+                <div class="flex-fill"></div>
+            </div>
+            <div class="row">
+            `;
+            item.sites.forEach((site) => {
+              html += `
+              <div class="url-card col-6 col-sm-6 col-md-4 col-xl-5a col-xxl-6a"><div class="url-body default"><a href="${site.url}" target="_blank" data-id="" data-url="${site.url}" class="card no-c mb-4" data-toggle="tooltip" data-placement="bottom" data-original-title="${site.desc}"><div class="card-body"><div class="url-content d-flex align-items-center"><div class="url-img mr-2 d-flex align-items-center justify-content-center"><img class="lazy" src="${site.logo}" data-src="${site.logo}" onerror="javascript:this.src='assets/images/logos/default.webp'" alt="${site.name}"></div><div class="url-info flex-fill"><div class="text-sm overflowClip_1"><strong>${site.name}</strong></div><p class="overflowClip_1 m-0 text-muted text-xs">${site.desc}</p></div></div></div></a><a href="${site.url}" class="togo text-center text-muted is-views" data-toggle="tooltip" data-placement="right" title="直达" rel="nofollow"><i class="iconfont icon-goto"></i></a></div></div>
+              `;
+            });
+            html += `</div><br/>`;
+            return html;
+          }
+
+          window.onload = initNav;
         </script>
 
         <footer class="main-footer footer-type-1 text-xs">
@@ -791,95 +829,5 @@
       }
     </script>
 
-    <script>
-      let navConfig = {};
-      async function initNav() {
-        const res = await fetch("./nav-config.json?t=" + Date.now());
-        navConfig = await res.json();
-        renderSidebar();
-        renderContent();
-      }
-
-      // ✅ 动态渲染侧边栏：完整还原 change‑href、箭头、子菜单结构
-      function renderSidebar() {
-        let html = "";
-        navConfig.categories.forEach((cat) => {
-          // 跳过科学上网，侧边栏不显示
-          if (cat.id === "friendlink") return;
-
-          if (!cat.subCategories) {
-            html += `
-            <li class="sidebar-item">
-                <a href="#${cat.id}" class="smooth">
-                    <i class="${cat.icon} fa-lg icon-fw icon-lg mr-2"></i>
-                    <span>${cat.name}</span>
-                </a>
-            </li>
-            `;
-          } else {
-            html += `
-            <li class="sidebar-item">
-                <a href="#${cat.id}" class="smooth change-href" data-change="#${cat.id}">
-                    <i class="${cat.icon} fa-lg icon-fw icon-lg mr-2"></i>
-                    <span>${cat.name}</span>
-                    <i class="iconfont icon-arrow-r-m sidebar-more text-sm"></i>
-                </a>
-                <ul>
-            `;
-            cat.subCategories.forEach((sub) => {
-              html += `
-                <li><a href="#${sub.id}" class="smooth"><span>${sub.name}</span></a></li>
-                `;
-            });
-            html += `</ul></li>`;
-          }
-        });
-        document.getElementById("sidebarMenuWrap").innerHTML = html;
-      }
-
-      // ✅ 动态渲染内容区：1:1还原原版卡片样式（跳过friendlink分类）
-      function renderContent() {
-        let html = "";
-        navConfig.categories.forEach((cat) => {
-          // 关键修改：跳过id为friendlink的分类，避免生成卡片
-          if (cat.id === "friendlink") return;
-
-          if (cat.sites && cat.sites.length > 0) {
-            html += renderBlock(cat);
-          }
-          if (cat.subCategories && cat.subCategories.length > 0) {
-            cat.subCategories.forEach((sub) => {
-              if (sub.sites && sub.sites.length > 0) {
-                html += renderBlock(sub);
-              }
-            });
-          }
-        });
-        document.getElementById("content").innerHTML = document.getElementById("site-search-empty").outerHTML + html;
-      }
-
-      // ✅ 还原原版区块标题 + 卡片布局
-      function renderBlock(item) {
-        let html = `
-    <div class="d-flex flex-fill">
-        <h4 class="text-gray text-lg mb-4" id="${item.id}">
-            <i class="site-tag iconfont icon-tag icon-lg mr-1"></i>
-            ${item.name}
-        </h4>
-        <div class="flex-fill"></div>
-    </div>
-    <div class="row">
-    `;
-        item.sites.forEach((site) => {
-          html += `
-<div class="url-card col-6 col-sm-6 col-md-4 col-xl-5a col-xxl-6a"><div class="url-body default"><a href="${site.url}" target="_blank" data-id="" data-url="${site.url}" class="card no-c mb-4" data-toggle="tooltip" data-placement="bottom" data-original-title="${site.desc}"><div class="card-body"><div class="url-content d-flex align-items-center"><div class="url-img mr-2 d-flex align-items-center justify-content-center"><img class="lazy" src="${site.logo}" data-src="${site.logo}" onerror="javascript:this.src='assets/images/logos/default.webp'" alt="${site.name}"></div><div class="url-info flex-fill"><div class="text-sm overflowClip_1"><strong>${site.name}</strong></div><p class="overflowClip_1 m-0 text-muted text-xs">${site.desc}</p></div></div></div></a><a href="${site.url}" class="togo text-center text-muted is-views" data-toggle="tooltip" data-placement="right" title="直达" rel="nofollow"><i class="iconfont icon-goto"></i></a></div></div>
-        `;
-        });
-        html += `</div><br/>`;
-        return html;
-      }
-
-      window.onload = initNav;
-    </script>
   </body>
 </html>
