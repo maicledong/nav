@@ -86,34 +86,6 @@
           display: none !important;
         }
       }
-
-      /* 手机端专属：强力收缩卡片上方区域 */
-      @media (max-width: 768px) {
-        /* 隐藏搜索框下面那个没用的“站内搜索”黑色小三角提示 */
-        .s-search .search-smart-tips,
-        #search-list {
-          display: none !important;
-        }
-
-        /* 取消搜索背景区域底部的巨大留白 */
-        #search-bg {
-          margin-bottom: 0 !important;
-          padding-bottom: 10px !important;
-        }
-
-        /* 把包含“常用工具”和卡片的整个容器往上拉 */
-        #content {
-          margin-top: -20px !important;
-        }
-
-        /* 确保“常用工具”标题重新显示，并贴紧上方 */
-        #content > .d-flex > h4, 
-        #content h4.text-gray {
-          display: block !important;
-          margin-top: 0 !important;
-          margin-bottom: 10px !important;
-        }
-      }
     </style>
 
     <script>
