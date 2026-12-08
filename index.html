@@ -286,13 +286,15 @@
                   </div>
                 </div>
               </div>
-              <form action="https://www.baidu.com?s=" method="get" target="_blank" class="super-search-fm" style="display: flex; align-items: center">
-                <input type="text" id="search-text" class="form-control smart-tips search-key" zhannei="" placeholder="选择「站内」可搜索本站工具卡片" style="outline: none !important; border: none !important; box-shadow: none !important; background: #fff !important; padding: 0 16px !important; height: 46px !important; flex: 1 !important; border-radius: 0 !important; color: #333 !important; font-size: 16px !important; line-height: 46px !important" autocomplete="off" />
+<form action="https://www.baidu.com?s=" method="get" target="_blank" class="super-search-fm" style="display: flex; align-items: center; background: #fff; border-radius: 50px; overflow: hidden; padding: 2px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+  <!-- 搜索输入框：字体改小，左侧留白改小 -->
+  <input type="text" id="search-text" class="form-control smart-tips search-key" zhannei="" placeholder="选择「站内」可搜索本站工具卡片" style="outline: none !important; border: none !important; box-shadow: none !important; background: transparent !important; padding: 0 10px !important; height: 46px !important; flex: 1 !important; color: #333 !important; font-size: 14px !important; line-height: 46px !important" autocomplete="off" />
 
-                <button class="submit" type="submit" style="background-color: #1677ff !important; border: none !important; width: 60px !important; height: 46px !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 0 !important; margin-left: -5px !important">
-                  <i class="iconfont icon-search" style="color: white !important; font-size: 18px !important"></i>
-                </button>
-              </form>
+  <!-- 搜索按钮：整体加圆角，右侧贴边 -->
+  <button class="submit" type="submit" style="background-color: #1677ff !important; border: none !important; width: 60px !important; height: 46px !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 50px !important; margin: 0 !important; flex-shrink: 0 !important;">
+    <i class="iconfont icon-search" style="color: white !important; font-size: 18px !important"></i>
+  </button>
+</form>
               <div id="search-list" class="hide-type-list">
                 <div class="search-group group-local">
                   <ul class="search-type">
