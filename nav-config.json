@@ -144,6 +144,12 @@
               "desc": "MoonTV 是一个开箱即用的、跨平台的影视聚合播放器。"
             },
             {
+              "logo": "assets/images/logos/rxyy.png",
+              "name": "LX Music",
+              "url": "https://music.mcck.ccwu.cc/",
+              "desc": "一款跨平台的私人音乐播放服务"
+            },
+            {
               "name": "私人影视",
               "url": "https://avi.ccwu.cc",
               "logo": "assets/images/logos/kvideo.jpg",
@@ -232,12 +238,6 @@
               "url": "https://lxmusic.toside.cn",
               "logo": "assets/images/logos/rxyy.png",
               "desc": "聚合全网音源-免费音乐查找与播放"
-            },
-            {
-              "logo": "assets/images/logos/lxmusic.jpg",
-              "name": "LX Music",
-              "url": "https://music.mcck.ccwu.cc/",
-              "desc": "一款跨平台的私人音乐播放服务"
             }
           ]
         },
@@ -735,7 +735,7 @@
         }
       ],
       "sites": [],
-      "expanded": false
+      "expanded": true
     },
     {
       "id": "4fbc8ba07df90bae306d8e3b83fc5a01",
@@ -855,16 +855,10 @@
               "desc": "全球托管DNS与域名服务提供商"
             },
             {
-              "logo": "",
-              "name": "Check ProxyIP",
-              "url": "https://check.proxyip.cmliussss.net/",
-              "desc": "基于 Cloudflare 的 ProxyIP 检测工具，支持单个或批量目标解析、可用性验证与出口信息查看"
-            },
-            {
-              "logo": "",
+              "logo": "assets/images/logos/ippure.png",
               "name": "IP纯净度检测",
               "url": "https://ippure.com/",
-              "desc": ""
+              "desc": "一键式检测IP纯净度"
             },
             {
               "logo": "assets/images/logos/Prettier.png",
