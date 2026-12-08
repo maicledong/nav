@@ -87,26 +87,31 @@
         }
       }
 
-      /* 手机端专属：把卡片区域整体往上提 */
+      /* 手机端专属：强力收缩卡片上方区域 */
       @media (max-width: 768px) {
-        #search-bg {
-          margin-bottom: -20px !important; /* 负边距，把下面内容拉上来 */
-        }
-        #content {
-          margin-top: 0 !important;
-        }
-        /* 如果用到了这个容器，也把它往上提 */
-        .content-site.customize-site {
-          margin-top: -15px !important;
-        }
-        /* 隐藏那个站内搜索的小三角提示 */
-        .search-smart-tips {
+        /* 隐藏搜索框下面那个没用的“站内搜索”黑色小三角提示 */
+        .s-search .search-smart-tips,
+        #search-list {
           display: none !important;
         }
-        /* 如果“常用工具”标题的上边距太大，也把它压扁 */
-        #content h4 {
+
+        /* 取消搜索背景区域底部的巨大留白 */
+        #search-bg {
+          margin-bottom: 0 !important;
+          padding-bottom: 10px !important;
+        }
+
+        /* 把包含“常用工具”和卡片的整个容器往上拉 */
+        #content {
+          margin-top: -20px !important;
+        }
+
+        /* 确保“常用工具”标题重新显示，并贴紧上方 */
+        #content > .d-flex > h4, 
+        #content h4.text-gray {
+          display: block !important;
           margin-top: 0 !important;
-          margin-bottom: 10px !important; /* 标题与卡片的间距稍微调小 */
+          margin-bottom: 10px !important;
         }
       }
     </style>
