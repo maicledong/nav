@@ -86,6 +86,29 @@
           display: none !important;
         }
       }
+
+      /* 手机端专属：把卡片区域整体往上提 */
+      @media (max-width: 768px) {
+        #search-bg {
+          margin-bottom: -20px !important; /* 负边距，把下面内容拉上来 */
+        }
+        #content {
+          margin-top: 0 !important;
+        }
+        /* 如果用到了这个容器，也把它往上提 */
+        .content-site.customize-site {
+          margin-top: -15px !important;
+        }
+        /* 隐藏那个站内搜索的小三角提示 */
+        .search-smart-tips {
+          display: none !important;
+        }
+        /* 如果“常用工具”标题的上边距太大，也把它压扁 */
+        #content h4 {
+          margin-top: 0 !important;
+          margin-bottom: 10px !important; /* 标题与卡片的间距稍微调小 */
+        }
+      }
     </style>
 
     <script>
