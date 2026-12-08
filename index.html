@@ -82,13 +82,21 @@
       }
 
       @media (min-width: 768px) {
+        .mobile-shortcuts {
+          display: none !important;
+        }
+      }
+
+      /* 手机端专属：往上收缩搜索框和卡片之间的间距 */
+      @media (max-width: 768px) {
         #search-bg {
-          margin-bottom: -10px !important; 
+          margin-bottom: -25px !important; /* 负边距拉近距离 */
         }
         .content-site.customize-site {
-          margin-top: -5px !important;
+          margin-top: -10px !important;
         }
-        .mobile-shortcuts {
+        /* 隐藏掉那个“站内搜索”的小三角提示，省出空间 */
+        .search-smart-tips {
           display: none !important;
         }
       }
