@@ -86,6 +86,24 @@
           display: none !important;
         }
       }
+      /* 只在手机端生效：压缩搜索框下方的高度 */
+      @media (max-width: 768px) {
+        /* 1. 缩小灰色背景区域的底部内边距 */
+        #search-bg {
+          padding-bottom: 10px !important; 
+        }
+        
+        /* 2. 把那一排“百度、谷歌”标签往上提，并取消多余的间距 */
+        #search-list {
+          margin-top: 5px !important;
+          margin-bottom: -20px !important; 
+        }
+
+        /* 3. 把整个“常用工具”以及卡片区域往上强行拉 */
+        #content {
+          margin-top: -15px !important;
+        }
+      }      
     </style>
 
     <script>
