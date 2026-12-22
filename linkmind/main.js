@@ -2102,6 +2102,9 @@ async function loadCards(options = {}) {
           hostname = item.url || "";
         }
 
+        // 优先使用原图片地址；原地址已清空时，直接使用 Oracle 备份图片
+        const imageSrc = item.image_url || (item.img_file_id ? `${ORACLE_DOMAIN}/image/${item.img_file_id}` : "");
+
         return `
 <div class="card relative group" data-id="${item.id}">
 
@@ -2126,17 +2129,17 @@ async function loadCards(options = {}) {
 		
                             
                                 ${
-                                  item.image_url
+                                  imageSrc
                                     ? `
-                                    <img src="${item.image_url}" class="card-img" referrerpolicy="no-referrer" 
-                                        onerror="
-                                            if('${item.img_file_id}' && !this.dataset.fallback) {
-                                                this.dataset.fallback = '1'; 
-                                                this.src = '${ORACLE_DOMAIN}/image/${item.img_file_id}';  
-                                            } else { 
-                                                this.style.display='none'; 
-                                            }
-                                        ">
+                                    <img
+                                        src="${imageSrc}"
+                                        class="card-img"
+                                        referrerpolicy="no-referrer"
+                                        data-bookmark-id="${item.id}"
+                                        data-img-file-id="${item.img_file_id || ""}"
+                                        data-has-external-image="${item.image_url ? "1" : "0"}"
+                                        onerror="handleBookmarkImageError(this)"
+                                    >
                                 `
                                     : `<div class="text-4xl">🔗</div>`
                                 }
@@ -2298,6 +2301,73 @@ async function loadCards(options = {}) {
     if (requestToken) {
       BookmarkCache.endListRequest(requestToken);
     }
+  }
+}
+
+// 图片加载失败处理：清空 D1 中仍然匹配的失效原图地址，并切换 Oracle 备份
+async function handleBookmarkImageError(img) {
+  if (!img) return;
+
+  // Oracle 备份图片也加载失败时，直接隐藏图片，避免重复处理
+  if (img.dataset.fallback === "1") {
+    img.style.display = "none";
+    return;
+  }
+
+  const bookmarkId = img.dataset.bookmarkId;
+  const imgFileId = img.dataset.imgFileId || "";
+  const hasExternalImage = img.dataset.hasExternalImage === "1";
+
+  // 当前已经是 Oracle 备份图片时，失败后直接隐藏，不再重复请求
+  if (!hasExternalImage) {
+    img.style.display = "none";
+    return;
+  }
+
+  // 防止同一张图片重复提交失败记录
+  if (img.dataset.errorHandled === "1") return;
+  img.dataset.errorHandled = "1";
+
+  // 必须在切换 src 之前保存原始地址
+  const failedImageUrl = img.getAttribute("src") || "";
+
+  // 有原图地址时，通知后端将仍然匹配的 image_url 清空
+  if (hasExternalImage && bookmarkId && failedImageUrl) {
+    fetch("/api/bookmark/image-error", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        id: bookmarkId,
+        image_url: failedImageUrl,
+      }),
+    })
+      .then(async (res) => {
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || "更新失效图片地址失败");
+        }
+
+        // 只有后端确实清空了匹配的 image_url，才同步更新本地缓存
+        if (Number(data.affected) > 0) {
+          BookmarkCache.updateBookmarkFields(bookmarkId, {
+            image_url: null,
+          });
+        }
+      })
+      .catch((error) => {
+        console.warn("清理失效图片地址失败：", error);
+      });
+  }
+
+  // 不等待数据库请求，立即尝试加载 Oracle 备份图片
+  if (imgFileId) {
+    img.dataset.fallback = "1";
+    img.src = `${ORACLE_DOMAIN}/image/${encodeURIComponent(imgFileId)}`;
+  } else {
+    img.style.display = "none";
   }
 }
 
