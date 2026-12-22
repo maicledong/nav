@@ -1521,6 +1521,93 @@ export async function onRequest(context) {
     }
   }
 
+  // ============================================================
+  // 图片加载失败：清空仍然匹配的原图片地址
+  // POST /api/bookmark/image-error
+  // body: { id, image_url }
+  // ============================================================
+  if (path === "/api/bookmark/image-error" && request.method === "POST") {
+    try {
+      const body = await request.json();
+
+      const bookmarkId = Number(body?.id);
+      const failedImageUrl = typeof body?.image_url === "string" ? body.image_url.trim() : "";
+
+      if (!Number.isInteger(bookmarkId) || bookmarkId <= 0 || !failedImageUrl) {
+        return new Response(
+          JSON.stringify({
+            success: false,
+            error: "无效的书签 ID 或图片地址",
+          }),
+          {
+            status: 400,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          },
+        );
+      }
+
+      // 只有数据库中的图片地址仍然等于本次失败地址时才清空，
+      // 防止较早发出的图片请求失败后误删后来更新的新图片地址。
+      const results = await env.DB.batch([
+        env.DB.prepare(`
+          UPDATE bookmarks
+          SET
+            image_url = NULL,
+            updated_at = CURRENT_TIMESTAMP
+          WHERE id = ?
+            AND image_url = ?
+            AND image_url IS NOT NULL
+        `).bind(bookmarkId, failedImageUrl),
+
+        // 只有确实清空了图片地址，才递增全局数据版本号
+        env.DB.prepare(`
+          UPDATE app_meta
+          SET value = value + 1
+          WHERE key = 'data_version'
+            AND changes() > 0
+        `),
+
+        // 返回本次操作后的全局数据版本号
+        env.DB.prepare(`
+          SELECT value AS dataVersion
+          FROM app_meta
+          WHERE key = 'data_version'
+        `),
+      ]);
+
+      const affected = Number(results[0]?.meta?.changes || 0);
+      const dataVersion = Number(results[2]?.results?.[0]?.dataVersion);
+
+      if (!Number.isSafeInteger(dataVersion) || dataVersion < 0) {
+        throw new Error("获取数据版本号失败");
+      }
+
+      return new Response(
+        JSON.stringify({
+          success: true,
+          affected,
+          dataVersion,
+        }),
+        {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
+      );
+    } catch (e) {
+      console.error("清理失效图片地址失败：", e);
+
+      return new Response(
+        JSON.stringify({
+          success: false,
+          error: e.message || "清理失效图片地址失败",
+        }),
+        {
+          status: 500,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
+      );
+    }
+  }
+
   // 4. 读取列表（支持 scope / category / keyword / 分页）
   if (path === "/api/list" && request.method === "GET") {
     try {
